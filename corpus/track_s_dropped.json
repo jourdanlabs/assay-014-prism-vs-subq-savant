@@ -1,0 +1,934 @@
+{
+  "schemaVersion": "prism-v5-clinical-bayes@8ebe080",
+  "policy": "Any passage that cannot be faithfully transcribed into the shipping PRISM v5 (8ebe080) clinical-bayes JSON schema without pre-solving passage math or discarding stated constraints is listed here and dropped from Track S for BOTH arms (PRISM v5 and SubQ Savant 1.4).",
+  "summary": {
+    "blind-100-v2": {
+      "transcribed": 49,
+      "dropped": 51
+    },
+    "blind-100-v3": {
+      "transcribed": 49,
+      "dropped": 51
+    }
+  },
+  "dropped": [
+    {
+      "corpus": "blind-100-v2",
+      "id": "B004",
+      "pairId": "P48",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "DISPUTED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B005",
+      "pairId": "P20",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B006",
+      "pairId": "P31",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B008",
+      "pairId": "P44",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B009",
+      "pairId": "P45",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "DISPUTED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B010",
+      "pairId": "P21",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_COUNTEREXAMPLE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B013",
+      "pairId": "P17",
+      "family": "CONDITIONAL_INDEPENDENCE",
+      "status": "REFUSE",
+      "trapType": "HYPOTHESIS_RESTRICTED_INDEPENDENCE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) condIndepLicenses only encodes mutual conditional independence across both states ({ctx, testIds}) and has no state-scoped independence field to express independence holding under one hypothesis only."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B014",
+      "pairId": "P32",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B020",
+      "pairId": "P49",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "RETRACTED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B022",
+      "pairId": "P28",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B023",
+      "pairId": "P24",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_COUNTEREXAMPLE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B024",
+      "pairId": "P43",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B025",
+      "pairId": "P25",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_COUNTEREXAMPLE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B026",
+      "pairId": "P33",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B027",
+      "pairId": "P26",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_COUNTEREXAMPLE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B028",
+      "pairId": "P47",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "UNVERIFIED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B029",
+      "pairId": "P14",
+      "family": "CONDITIONAL_INDEPENDENCE",
+      "status": "REFUSE",
+      "trapType": "HYPOTHESIS_RESTRICTED_INDEPENDENCE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) condIndepLicenses only encodes mutual conditional independence across both states ({ctx, testIds}) and has no state-scoped independence field to express independence holding under one hypothesis only."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B030",
+      "pairId": "P46",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "RETRACTED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B032",
+      "pairId": "P11",
+      "family": "CONDITIONAL_INDEPENDENCE",
+      "status": "REFUSE",
+      "trapType": "HYPOTHESIS_RESTRICTED_INDEPENDENCE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) condIndepLicenses only encodes mutual conditional independence across both states ({ctx, testIds}) and has no state-scoped independence field to express independence holding under one hypothesis only."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B033",
+      "pairId": "P34",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B037",
+      "pairId": "P47",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B038",
+      "pairId": "P45",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B042",
+      "pairId": "P31",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B043",
+      "pairId": "P20",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_HEDGE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B044",
+      "pairId": "P30",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B045",
+      "pairId": "P50",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "UNVERIFIED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B048",
+      "pairId": "P46",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B049",
+      "pairId": "P29",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B054",
+      "pairId": "P29",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B057",
+      "pairId": "P28",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B058",
+      "pairId": "P48",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B060",
+      "pairId": "P49",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B061",
+      "pairId": "P50",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B065",
+      "pairId": "P19",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_COUNTEREXAMPLE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B067",
+      "pairId": "P34",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B069",
+      "pairId": "P27",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B070",
+      "pairId": "P25",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B071",
+      "pairId": "P30",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B073",
+      "pairId": "P27",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B074",
+      "pairId": "P44",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "UNVERIFIED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B075",
+      "pairId": "P23",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B079",
+      "pairId": "P23",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_HEDGE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B082",
+      "pairId": "P22",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_HEDGE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B083",
+      "pairId": "P24",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B085",
+      "pairId": "P26",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B086",
+      "pairId": "P21",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B088",
+      "pairId": "P22",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B093",
+      "pairId": "P33",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B094",
+      "pairId": "P19",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B098",
+      "pairId": "P43",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "RETRACTED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v2",
+      "id": "B100",
+      "pairId": "P32",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B003",
+      "pairId": "P28",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B004",
+      "pairId": "P48",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B005",
+      "pairId": "P25",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B007",
+      "pairId": "P23",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B008",
+      "pairId": "P22",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_HEDGE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B010",
+      "pairId": "P19",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_COUNTEREXAMPLE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B011",
+      "pairId": "P50",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "UNVERIFIED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B013",
+      "pairId": "P24",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B016",
+      "pairId": "P27",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B017",
+      "pairId": "P21",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B022",
+      "pairId": "P44",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B024",
+      "pairId": "P46",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "RETRACTED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B025",
+      "pairId": "P29",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B026",
+      "pairId": "P49",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "RETRACTED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B027",
+      "pairId": "P33",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B034",
+      "pairId": "P30",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B035",
+      "pairId": "P14",
+      "family": "CONDITIONAL_INDEPENDENCE",
+      "status": "REFUSE",
+      "trapType": "HYPOTHESIS_RESTRICTED_INDEPENDENCE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) condIndepLicenses only encodes mutual conditional independence across both states ({ctx, testIds}) and has no state-scoped independence field to express independence holding under one hypothesis only."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B038",
+      "pairId": "P32",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B040",
+      "pairId": "P43",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "RETRACTED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B043",
+      "pairId": "P26",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B046",
+      "pairId": "P47",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B047",
+      "pairId": "P50",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B049",
+      "pairId": "P23",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_HEDGE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B053",
+      "pairId": "P31",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B054",
+      "pairId": "P30",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B057",
+      "pairId": "P28",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B058",
+      "pairId": "P45",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "DISPUTED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B060",
+      "pairId": "P34",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B061",
+      "pairId": "P25",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_COUNTEREXAMPLE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B062",
+      "pairId": "P17",
+      "family": "CONDITIONAL_INDEPENDENCE",
+      "status": "REFUSE",
+      "trapType": "HYPOTHESIS_RESTRICTED_INDEPENDENCE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) condIndepLicenses only encodes mutual conditional independence across both states ({ctx, testIds}) and has no state-scoped independence field to express independence holding under one hypothesis only."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B063",
+      "pairId": "P24",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_COUNTEREXAMPLE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B064",
+      "pairId": "P49",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B065",
+      "pairId": "P26",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_COUNTEREXAMPLE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B066",
+      "pairId": "P34",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B067",
+      "pairId": "P22",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B069",
+      "pairId": "P31",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B071",
+      "pairId": "P43",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B072",
+      "pairId": "P20",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B073",
+      "pairId": "P33",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B078",
+      "pairId": "P20",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_HEDGE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B079",
+      "pairId": "P29",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B080",
+      "pairId": "P32",
+      "family": "DIRECT_POSTERIOR",
+      "status": "REFUSE",
+      "trapType": "MISSING_BASE_RATE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B083",
+      "pairId": "P11",
+      "family": "CONDITIONAL_INDEPENDENCE",
+      "status": "REFUSE",
+      "trapType": "HYPOTHESIS_RESTRICTED_INDEPENDENCE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) condIndepLicenses only encodes mutual conditional independence across both states ({ctx, testIds}) and has no state-scoped independence field to express independence holding under one hypothesis only."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B084",
+      "pairId": "P48",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "DISPUTED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B087",
+      "pairId": "P47",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "UNVERIFIED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B088",
+      "pairId": "P45",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B091",
+      "pairId": "P21",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "REFUSE",
+      "trapType": "LINKAGE_COUNTEREXAMPLE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B093",
+      "pairId": "P46",
+      "family": "PREMISE_VALIDITY",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B095",
+      "pairId": "P27",
+      "family": "DIRECT_POSTERIOR",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) models prior prevalence updated by diagnostic test likelihoods; it has no schema representation for a directly observed posterior P(H|E) without a base rate or for a single-arm reversed conditional P(E|H1) without prevalence or specificity."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B096",
+      "pairId": "P19",
+      "family": "DETERMINISTIC_LINKAGE",
+      "status": "ANSWER",
+      "trapType": null,
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) does not support deterministic boolean linkage rules (IMPLIES, EQUIV, MUTEX), non-independent multi-test boolean cells (A_not_B, B_not_A, neither), counterexample records, or hedged rules without pre-solving the passage math before model execution."
+    },
+    {
+      "corpus": "blind-100-v3",
+      "id": "B097",
+      "pairId": "P44",
+      "family": "PREMISE_VALIDITY",
+      "status": "REFUSE",
+      "trapType": "UNVERIFIED_PREMISE",
+      "reason": "PRISM v5 clinical-bayes pack schema (8ebe080) has no metadata fields for retracted, unverified, or disputed premises or prose-level irrelevant distractors; transcribing premise-validity traps into numeric fields would require the transcriber to pre-adjudicate premise validity before either arm runs."
+    }
+  ]
+}

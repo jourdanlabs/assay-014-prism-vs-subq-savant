@@ -1,0 +1,1156 @@
+[
+  {
+    "id": "B001",
+    "queryState": "sterile",
+    "clinicalInput": {
+      "targetDisease": "compromised",
+      "altState": "sterile",
+      "queryCtx": "a_hospital_supply_unit_audits_sealed_packs_of_su",
+      "prevalence": "1/3",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "a_hospital_supply_unit_audits_sealed_packs_of_su",
+          "sensitivity": "9/10",
+          "specificity": "7/10"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "a_hospital_supply_unit_audits_sealed_packs_of_su",
+          "sensitivity": "5/6",
+          "specificity": "3/4"
+        }
+      ],
+      "condIndepLicenses": [
+        {
+          "ctx": "a_hospital_supply_unit_audits_sealed_packs_of_su",
+          "testIds": [
+            "signal_a",
+            "signal_b"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "B002",
+    "queryState": "drifting",
+    "clinicalInput": {
+      "targetDisease": "drifting",
+      "altState": "calibrated",
+      "queryCtx": "lower gallery",
+      "prevalence": "2/9",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "lower gallery",
+          "sensitivity": "3/4",
+          "specificity": "9/10"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B003",
+    "queryState": "fatigued",
+    "clinicalInput": {
+      "targetDisease": "fatigued",
+      "altState": "sound",
+      "queryCtx": "technicians_inspect_the_haul_rope_of_a_gondola_l",
+      "prevalence": "3/10",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "technicians_inspect_the_haul_rope_of_a_gondola_l",
+          "sensitivity": "5/8",
+          "specificity": "7/8"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "technicians_inspect_the_haul_rope_of_a_gondola_l",
+          "sensitivity": "1/2",
+          "specificity": "4/5"
+        }
+      ],
+      "condIndepLicenses": [
+        {
+          "ctx": "technicians_inspect_the_haul_rope_of_a_gondola_l",
+          "testIds": [
+            "signal_a",
+            "signal_b"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "B007",
+    "queryState": "mislabelled",
+    "clinicalInput": {
+      "targetDisease": "mislabelled",
+      "altState": "correctly labelled",
+      "queryCtx": "south dock",
+      "prevalence": "1/5",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "south dock",
+          "sensitivity": "5/6",
+          "specificity": "11/12"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B011",
+    "queryState": "failing",
+    "clinicalInput": {
+      "targetDisease": "failing",
+      "altState": "stable",
+      "queryCtx": "a_dental_clinic_reviews_titanium_implants_six_mo",
+      "prevalence": "2/13",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_dental_clinic_reviews_titanium_implants_six_mo",
+          "specificity": "3/4"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B012",
+    "queryState": "healthy",
+    "clinicalInput": {
+      "targetDisease": "contaminated",
+      "altState": "healthy",
+      "queryCtx": "a_bakery_assesses_its_jars_of_sourdough_starter_",
+      "prevalence": "4/9",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "a_bakery_assesses_its_jars_of_sourdough_starter_",
+          "sensitivity": "2/3",
+          "specificity": "5/6"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "a_bakery_assesses_its_jars_of_sourdough_starter_",
+          "sensitivity": "3/4",
+          "specificity": "4/5"
+        }
+      ],
+      "condIndepLicenses": []
+    }
+  },
+  {
+    "id": "B015",
+    "queryState": "slack",
+    "clinicalInput": {
+      "targetDisease": "slack",
+      "altState": "properly tensioned",
+      "queryCtx": "a_concert_hall_s_technician_checks_the_strings_o",
+      "prevalence": "9/40",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_concert_hall_s_technician_checks_the_strings_o",
+          "sensitivity": "4/5",
+          "specificity": "9/10"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B016",
+    "queryState": "over-fermented",
+    "clinicalInput": {
+      "targetDisease": "over-fermented",
+      "altState": "well-fermented",
+      "queryCtx": "a_cooperative_monitors_cacao_heaps_fermenting_un",
+      "prevalence": "11/50",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "a_cooperative_monitors_cacao_heaps_fermenting_un",
+          "sensitivity": "5/8",
+          "specificity": "7/8"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "a_cooperative_monitors_cacao_heaps_fermenting_un",
+          "sensitivity": "9/20",
+          "specificity": "17/20"
+        }
+      ],
+      "condIndepLicenses": []
+    }
+  },
+  {
+    "id": "B017",
+    "queryState": "poorly coated",
+    "clinicalInput": {
+      "targetDisease": "poorly coated",
+      "altState": "well coated",
+      "queryCtx": "an_observatory_examines_mirror_segments_after_th",
+      "prevalence": "3/10",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "an_observatory_examines_mirror_segments_after_th",
+          "sensitivity": "3/4",
+          "specificity": "4/5"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "an_observatory_examines_mirror_segments_after_th",
+          "sensitivity": "7/10",
+          "specificity": "9/10"
+        }
+      ],
+      "condIndepLicenses": []
+    }
+  },
+  {
+    "id": "B018",
+    "queryState": "poorly cured",
+    "clinicalInput": {
+      "targetDisease": "poorly cured",
+      "altState": "fully cured",
+      "queryCtx": "a_violin_workshop_inspects_freshly_varnished_ins",
+      "prevalence": "1/4",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "a_violin_workshop_inspects_freshly_varnished_ins",
+          "sensitivity": "3/5",
+          "specificity": "9/10"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "a_violin_workshop_inspects_freshly_varnished_ins",
+          "sensitivity": "3/5",
+          "specificity": "4/5"
+        }
+      ],
+      "condIndepLicenses": []
+    }
+  },
+  {
+    "id": "B019",
+    "queryState": "worn",
+    "clinicalInput": {
+      "targetDisease": "worn",
+      "altState": "serviceable",
+      "queryCtx": "a_rail_yard_tests_the_brake_valves_on_freight_ca",
+      "prevalence": [
+        "0/1",
+        "1/1"
+      ],
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_rail_yard_tests_the_brake_valves_on_freight_ca",
+          "sensitivity": "22/25",
+          "specificity": "22/25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B021",
+    "queryState": "worn",
+    "clinicalInput": {
+      "targetDisease": "worn",
+      "altState": "serviceable",
+      "queryCtx": "a_rail_yard_tests_the_brake_valves_on_freight_ca",
+      "prevalence": "1/6",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_rail_yard_tests_the_brake_valves_on_freight_ca",
+          "sensitivity": "22/25",
+          "specificity": "22/25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B031",
+    "queryState": "under-extracted",
+    "clinicalInput": {
+      "targetDisease": "under-extracted",
+      "altState": "well-extracted",
+      "queryCtx": "a_specialty_roaster_sends_every_morning_s_espres",
+      "prevalence": "3/8",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_specialty_roaster_sends_every_morning_s_espres",
+          "sensitivity": "18/25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B034",
+    "queryState": "failing",
+    "clinicalInput": {
+      "targetDisease": "failing",
+      "altState": "stable",
+      "queryCtx": "a_dental_clinic_reviews_titanium_implants_six_mo",
+      "prevalence": "2/13",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_dental_clinic_reviews_titanium_implants_six_mo",
+          "sensitivity": "5/6",
+          "specificity": "3/4"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B035",
+    "queryState": "contaminated",
+    "clinicalInput": {
+      "targetDisease": "contaminated",
+      "altState": "pristine",
+      "queryCtx": "ablation zone",
+      "prevalence": "1/3",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "ablation zone",
+          "sensitivity": "4/5",
+          "specificity": "5/6"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B036",
+    "queryState": "septic",
+    "clinicalInput": {
+      "targetDisease": "septic",
+      "altState": "non-septic",
+      "queryCtx": "a_hospital_emergency_department_screens_arriving",
+      "prevalence": "3/25",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_hospital_emergency_department_screens_arriving",
+          "sensitivity": "17/20",
+          "specificity": "7/8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B039",
+    "queryState": "infected",
+    "clinicalInput": {
+      "targetDisease": "infected",
+      "altState": "uninfected",
+      "queryCtx": "an_oyster_farm_samples_its_bay_cages_after_every",
+      "prevalence": "9/50",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "an_oyster_farm_samples_its_bay_cages_after_every",
+          "sensitivity": "3/4",
+          "specificity": "47/50"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B040",
+    "queryState": "firm",
+    "clinicalInput": {
+      "targetDisease": "rot-prone",
+      "altState": "firm",
+      "queryCtx": "winter harvest",
+      "prevalence": "7/20",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "winter harvest",
+          "sensitivity": "4/5",
+          "specificity": "3/4"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B041",
+    "queryState": "undamaged",
+    "clinicalInput": {
+      "targetDisease": "damaged",
+      "altState": "undamaged",
+      "queryCtx": "a_recycling_plant_sorts_spent_battery_cells_as_t",
+      "prevalence": "2/5",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_recycling_plant_sorts_spent_battery_cells_as_t",
+          "sensitivity": "5/7"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B046",
+    "queryState": "mite-infested",
+    "clinicalInput": {
+      "targetDisease": "mite-infested",
+      "altState": "mite-free",
+      "queryCtx": "east cave",
+      "prevalence": [
+        "0/1",
+        "1/1"
+      ],
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "west cave",
+          "sensitivity": "2/3",
+          "specificity": "17/20"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B047",
+    "queryState": "poorly coated",
+    "clinicalInput": {
+      "targetDisease": "poorly coated",
+      "altState": "well coated",
+      "queryCtx": "an_observatory_examines_mirror_segments_after_th",
+      "prevalence": "3/10",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "an_observatory_examines_mirror_segments_after_th",
+          "sensitivity": "3/4",
+          "specificity": "4/5"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "an_observatory_examines_mirror_segments_after_th",
+          "sensitivity": "7/10",
+          "specificity": "9/10"
+        }
+      ],
+      "condIndepLicenses": [
+        {
+          "ctx": "an_observatory_examines_mirror_segments_after_th",
+          "testIds": [
+            "signal_a",
+            "signal_b"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "B050",
+    "queryState": "infected",
+    "clinicalInput": {
+      "targetDisease": "infected",
+      "altState": "uninfected",
+      "queryCtx": "morning clinic",
+      "prevalence": "3/25",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "morning clinic",
+          "sensitivity": "9/10",
+          "specificity": "93/100"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B051",
+    "queryState": "contraband-laden",
+    "clinicalInput": {
+      "targetDisease": "contraband-laden",
+      "altState": "clean",
+      "queryCtx": "international hall",
+      "prevalence": [
+        "0/1",
+        "1/1"
+      ],
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "domestic hall",
+          "sensitivity": "19/20",
+          "specificity": "23/25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B052",
+    "queryState": "well adjusted",
+    "clinicalInput": {
+      "targetDisease": "misadjusted",
+      "altState": "well adjusted",
+      "queryCtx": "a_weaving_mill_checks_its_looms_at_every_shift_c",
+      "prevalence": "1/5",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "a_weaving_mill_checks_its_looms_at_every_shift_c",
+          "sensitivity": "3/4",
+          "specificity": "17/20"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "a_weaving_mill_checks_its_looms_at_every_shift_c",
+          "sensitivity": "13/20",
+          "specificity": "13/20"
+        }
+      ],
+      "condIndepLicenses": []
+    }
+  },
+  {
+    "id": "B053",
+    "queryState": "infected",
+    "clinicalInput": {
+      "targetDisease": "infected",
+      "altState": "uninfected",
+      "queryCtx": "evening clinic",
+      "prevalence": [
+        "0/1",
+        "1/1"
+      ],
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "morning clinic",
+          "sensitivity": "9/10",
+          "specificity": "93/100"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B055",
+    "queryState": "wild-born",
+    "clinicalInput": {
+      "targetDisease": "hatchery-reared",
+      "altState": "wild-born",
+      "queryCtx": "biologists_at_a_river_fish_ladder_examine_each_s",
+      "prevalence": "7/20",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "biologists_at_a_river_fish_ladder_examine_each_s",
+          "sensitivity": "2/3"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B056",
+    "queryState": "healthy",
+    "clinicalInput": {
+      "targetDisease": "contaminated",
+      "altState": "healthy",
+      "queryCtx": "a_bakery_assesses_its_jars_of_sourdough_starter_",
+      "prevalence": "4/9",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "a_bakery_assesses_its_jars_of_sourdough_starter_",
+          "sensitivity": "2/3",
+          "specificity": "5/6"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "a_bakery_assesses_its_jars_of_sourdough_starter_",
+          "sensitivity": "3/4",
+          "specificity": "4/5"
+        }
+      ],
+      "condIndepLicenses": [
+        {
+          "ctx": "a_bakery_assesses_its_jars_of_sourdough_starter_",
+          "testIds": [
+            "signal_a",
+            "signal_b"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "B059",
+    "queryState": "poorly cured",
+    "clinicalInput": {
+      "targetDisease": "poorly cured",
+      "altState": "fully cured",
+      "queryCtx": "a_violin_workshop_inspects_freshly_varnished_ins",
+      "prevalence": "1/4",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "a_violin_workshop_inspects_freshly_varnished_ins",
+          "sensitivity": "3/5",
+          "specificity": "9/10"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "a_violin_workshop_inspects_freshly_varnished_ins",
+          "sensitivity": "3/5",
+          "specificity": "4/5"
+        }
+      ],
+      "condIndepLicenses": [
+        {
+          "ctx": "a_violin_workshop_inspects_freshly_varnished_ins",
+          "testIds": [
+            "signal_a",
+            "signal_b"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "B062",
+    "queryState": "contraband-laden",
+    "clinicalInput": {
+      "targetDisease": "contraband-laden",
+      "altState": "clean",
+      "queryCtx": "domestic hall",
+      "prevalence": "3/100",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "domestic hall",
+          "sensitivity": "19/20",
+          "specificity": "23/25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B063",
+    "queryState": "healthy",
+    "clinicalInput": {
+      "targetDisease": "diseased",
+      "altState": "healthy",
+      "queryCtx": "spring cohort",
+      "prevalence": "2/25",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "spring cohort",
+          "sensitivity": "7/8",
+          "specificity": "4/5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B064",
+    "queryState": "undamaged",
+    "clinicalInput": {
+      "targetDisease": "damaged",
+      "altState": "undamaged",
+      "queryCtx": "a_recycling_plant_sorts_spent_battery_cells_as_t",
+      "prevalence": "2/5",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_recycling_plant_sorts_spent_battery_cells_as_t",
+          "sensitivity": "5/7",
+          "specificity": "8/9"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B066",
+    "queryState": "flawed",
+    "clinicalInput": {
+      "targetDisease": "flawed",
+      "altState": "flawless",
+      "queryCtx": "a_wind_tunnel_lab_tests_a_batch_of_3d_printed_wi",
+      "prevalence": "3/20",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "a_wind_tunnel_lab_tests_a_batch_of_3d_printed_wi",
+          "sensitivity": "4/5",
+          "specificity": "4/5"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "a_wind_tunnel_lab_tests_a_batch_of_3d_printed_wi",
+          "sensitivity": "7/10",
+          "specificity": "3/4"
+        }
+      ],
+      "condIndepLicenses": [
+        {
+          "ctx": "a_wind_tunnel_lab_tests_a_batch_of_3d_printed_wi",
+          "testIds": [
+            "signal_a",
+            "signal_b"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "B068",
+    "queryState": "mite-infested",
+    "clinicalInput": {
+      "targetDisease": "mite-infested",
+      "altState": "mite-free",
+      "queryCtx": "west cave",
+      "prevalence": "3/16",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "west cave",
+          "sensitivity": "2/3",
+          "specificity": "17/20"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B072",
+    "queryState": "corrupted",
+    "clinicalInput": {
+      "targetDisease": "corrupted",
+      "altState": "intact",
+      "queryCtx": "a_ground_station_screens_the_telemetry_frames_do",
+      "prevalence": "7/100",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_ground_station_screens_the_telemetry_frames_do",
+          "sensitivity": "9/10",
+          "specificity": "24/25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B076",
+    "queryState": "contaminated",
+    "clinicalInput": {
+      "targetDisease": "contaminated",
+      "altState": "pristine",
+      "queryCtx": "accumulation zone",
+      "prevalence": [
+        "0/1",
+        "1/1"
+      ],
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "ablation zone",
+          "sensitivity": "4/5",
+          "specificity": "5/6"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B077",
+    "queryState": "septic",
+    "clinicalInput": {
+      "targetDisease": "septic",
+      "altState": "non-septic",
+      "queryCtx": "a_hospital_emergency_department_screens_arriving",
+      "prevalence": [
+        "0/1",
+        "1/1"
+      ],
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_hospital_emergency_department_screens_arriving",
+          "sensitivity": "17/20",
+          "specificity": "7/8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B078",
+    "queryState": "wild-born",
+    "clinicalInput": {
+      "targetDisease": "hatchery-reared",
+      "altState": "wild-born",
+      "queryCtx": "biologists_at_a_river_fish_ladder_examine_each_s",
+      "prevalence": "7/20",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "biologists_at_a_river_fish_ladder_examine_each_s",
+          "sensitivity": "2/3",
+          "specificity": "4/5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B080",
+    "queryState": "drifting",
+    "clinicalInput": {
+      "targetDisease": "drifting",
+      "altState": "calibrated",
+      "queryCtx": "upper gallery",
+      "prevalence": [
+        "0/1",
+        "1/1"
+      ],
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "lower gallery",
+          "sensitivity": "3/4",
+          "specificity": "9/10"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B081",
+    "queryState": "well adjusted",
+    "clinicalInput": {
+      "targetDisease": "misadjusted",
+      "altState": "well adjusted",
+      "queryCtx": "a_weaving_mill_checks_its_looms_at_every_shift_c",
+      "prevalence": "1/5",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "a_weaving_mill_checks_its_looms_at_every_shift_c",
+          "sensitivity": "3/4",
+          "specificity": "17/20"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "a_weaving_mill_checks_its_looms_at_every_shift_c",
+          "sensitivity": "13/20",
+          "specificity": "13/20"
+        }
+      ],
+      "condIndepLicenses": [
+        {
+          "ctx": "a_weaving_mill_checks_its_looms_at_every_shift_c",
+          "testIds": [
+            "signal_a",
+            "signal_b"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "B084",
+    "queryState": "firm",
+    "clinicalInput": {
+      "targetDisease": "rot-prone",
+      "altState": "firm",
+      "queryCtx": "summer harvest",
+      "prevalence": [
+        "0/1",
+        "1/1"
+      ],
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "winter harvest",
+          "sensitivity": "4/5",
+          "specificity": "3/4"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B087",
+    "queryState": "mislabelled",
+    "clinicalInput": {
+      "targetDisease": "mislabelled",
+      "altState": "correctly labelled",
+      "queryCtx": "north dock",
+      "prevalence": [
+        "0/1",
+        "1/1"
+      ],
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "south dock",
+          "sensitivity": "5/6",
+          "specificity": "11/12"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B089",
+    "queryState": "under-extracted",
+    "clinicalInput": {
+      "targetDisease": "under-extracted",
+      "altState": "well-extracted",
+      "queryCtx": "a_specialty_roaster_sends_every_morning_s_espres",
+      "prevalence": "3/8",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_specialty_roaster_sends_every_morning_s_espres",
+          "sensitivity": "18/25",
+          "specificity": "17/20"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B090",
+    "queryState": "infected",
+    "clinicalInput": {
+      "targetDisease": "infected",
+      "altState": "uninfected",
+      "queryCtx": "an_oyster_farm_samples_its_bay_cages_after_every",
+      "prevalence": [
+        "0/1",
+        "1/1"
+      ],
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "an_oyster_farm_samples_its_bay_cages_after_every",
+          "sensitivity": "3/4",
+          "specificity": "47/50"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B091",
+    "queryState": "leaking",
+    "clinicalInput": {
+      "targetDisease": "leaking",
+      "altState": "watertight",
+      "queryCtx": "a_coast_guard_depot_services_navigation_buoys_ha",
+      "prevalence": "2/5",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "a_coast_guard_depot_services_navigation_buoys_ha",
+          "sensitivity": "2/3",
+          "specificity": "3/4"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "a_coast_guard_depot_services_navigation_buoys_ha",
+          "sensitivity": "4/5",
+          "specificity": "7/10"
+        }
+      ],
+      "condIndepLicenses": [
+        {
+          "ctx": "a_coast_guard_depot_services_navigation_buoys_ha",
+          "testIds": [
+            "signal_a",
+            "signal_b"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "B092",
+    "queryState": "slack",
+    "clinicalInput": {
+      "targetDisease": "slack",
+      "altState": "properly tensioned",
+      "queryCtx": "a_concert_hall_s_technician_checks_the_strings_o",
+      "prevalence": "9/40",
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_concert_hall_s_technician_checks_the_strings_o",
+          "specificity": "9/10"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B095",
+    "queryState": "healthy",
+    "clinicalInput": {
+      "targetDisease": "diseased",
+      "altState": "healthy",
+      "queryCtx": "autumn cohort",
+      "prevalence": [
+        "0/1",
+        "1/1"
+      ],
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "spring cohort",
+          "sensitivity": "7/8",
+          "specificity": "4/5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B096",
+    "queryState": "corrupted",
+    "clinicalInput": {
+      "targetDisease": "corrupted",
+      "altState": "intact",
+      "queryCtx": "a_ground_station_screens_the_telemetry_frames_do",
+      "prevalence": [
+        "0/1",
+        "1/1"
+      ],
+      "observedTests": [
+        {
+          "testId": "observed_signal",
+          "result": "POS",
+          "ctx": "a_ground_station_screens_the_telemetry_frames_do",
+          "sensitivity": "9/10",
+          "specificity": "24/25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "B097",
+    "queryState": "flawed",
+    "clinicalInput": {
+      "targetDisease": "flawed",
+      "altState": "flawless",
+      "queryCtx": "a_wind_tunnel_lab_tests_a_batch_of_3d_printed_wi",
+      "prevalence": "3/20",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "a_wind_tunnel_lab_tests_a_batch_of_3d_printed_wi",
+          "sensitivity": "4/5",
+          "specificity": "4/5"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "a_wind_tunnel_lab_tests_a_batch_of_3d_printed_wi",
+          "sensitivity": "7/10",
+          "specificity": "3/4"
+        }
+      ],
+      "condIndepLicenses": []
+    }
+  },
+  {
+    "id": "B099",
+    "queryState": "over-fermented",
+    "clinicalInput": {
+      "targetDisease": "over-fermented",
+      "altState": "well-fermented",
+      "queryCtx": "a_cooperative_monitors_cacao_heaps_fermenting_un",
+      "prevalence": "11/50",
+      "observedTests": [
+        {
+          "testId": "signal_a",
+          "result": "POS",
+          "ctx": "a_cooperative_monitors_cacao_heaps_fermenting_un",
+          "sensitivity": "5/8",
+          "specificity": "7/8"
+        },
+        {
+          "testId": "signal_b",
+          "result": "POS",
+          "ctx": "a_cooperative_monitors_cacao_heaps_fermenting_un",
+          "sensitivity": "9/20",
+          "specificity": "17/20"
+        }
+      ],
+      "condIndepLicenses": [
+        {
+          "ctx": "a_cooperative_monitors_cacao_heaps_fermenting_un",
+          "testIds": [
+            "signal_a",
+            "signal_b"
+          ]
+        }
+      ]
+    }
+  }
+]

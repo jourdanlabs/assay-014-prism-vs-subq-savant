@@ -1,0 +1,402 @@
+[
+  {
+    "id": "B001",
+    "passage": "An airframe hangar screens fuselage lap-joint rivets during scheduled heavy checks. Prior records put the share of micro-cracked rivets at 25% and the share of sound ones at 75%. The chance that a micro-cracked rivet will return a double echo on the ultrasonic probe is four fifths, against 0.15 for a sound rivet. One rivet is drawn at random and the rivet returns a double echo on the ultrasonic probe. What is the probability that it is sound?"
+  },
+  {
+    "id": "B002",
+    "passage": "A maritime authority inspects rotating beacon drives at its cliff station and its shoal station. At the cliff station, 0.15 of the drive motors are worn and 0.85 are sound. Also at the cliff station, 88% of worn drive motors draw excess starting current, versus 0.09 of sound ones. Nothing of this kind was ever tallied for the shoal station. A drive motor drawn at random from the shoal station draws excess starting current; what is the probability that it is worn?"
+  },
+  {
+    "id": "B003",
+    "passage": "An apiary supplier tests beeswax foundation sheets received from regional renderers. No overall count was kept of how many wax sheets are adulterated. Among the wax sheets that soften below sixty degrees Celsius, three sevenths turned out to be adulterated. One wax sheet that softens below sixty degrees Celsius is drawn at random; what is the probability that it is adulterated?"
+  },
+  {
+    "id": "B004",
+    "passage": "An offshore wind operator inspects blade-pitch planetary gearboxes during summer access. Overall, 0.3 of the pitch gearboxes are pitted and 0.7 are healthy. Among pitted pitch gearboxes, 3/4 of them show elevated bronze particles in the oil sample; among healthy ones, 0.15 do. Each nacelle carries a three-digit stencil on the stern. Suppose a pitch gearbox picked blind shows elevated bronze particles in the oil sample. What is the probability that the pitch gearbox is healthy?"
+  },
+  {
+    "id": "B005",
+    "passage": "A recirculating fish farm inspects moving-bed biofilter cartridges every fortnight. Historically, a clogged filter cartridge turns up with probability two in nine, and an active filter cartridge with probability seven in nine. A clogged filter cartridge will sink below the aeration baffle 0.45 of the time and accumulate thick brown biofilm clumps 0.75 of the time, while an active filter cartridge will sink below the aeration baffle 0.05 of the time and accumulate thick brown biofilm clumps 0.15 of the time. Without exception, any filter cartridge that sinks below the aeration baffle also accumulates thick brown biofilm clumps. One filter cartridge drawn at random sinks below the aeration baffle and accumulates thick brown biofilm clumps; what is the probability that it is clogged?"
+  },
+  {
+    "id": "B006",
+    "passage": "A municipal water crew inspects cast-iron street hydrants every autumn. Overall, 24% of the hydrants are seized and 76% are free-turning. A seized hydrant will weep at the bonnet gasket 3/4 of the time and exceed the torque limit on the pentagon nut 0.6 of the time, while a free-turning hydrant will weep at the bonnet gasket 1/8 of the time and exceed the torque limit on the pentagon nut 0.25 of the time. Within either category, the rate at which hydrants exceed the torque limit on the pentagon nut is unchanged whether or not they weep at the bonnet gasket. One hydrant drawn at random weeps at the bonnet gasket and exceeds the torque limit on the pentagon nut; what is the probability that it is seized?"
+  },
+  {
+    "id": "B007",
+    "passage": "A highway agency audits inductive road-loop detector cards in arterial cabinets. Historically, a faulty detector card turns up with probability 0.38, and a nominal detector card with probability 0.62. A faulty detector card will latch permanently occupied with probability 12% and fail to register passing axles with probability 18%; a nominal detector card will latch permanently occupied with probability 3% and fail to register passing axles with probability 4%. No detector card ever both latches permanently occupied and fails to register passing axles; the two never occur together. One detector card drawn at random does not latch permanently occupied and does not fail to register passing axles; what is the probability that it is faulty?"
+  },
+  {
+    "id": "B008",
+    "passage": "A cidery samples stainless fermentation tanks before racking into conditioning vessels. Prior records put the share of acetic tanks at 3/11 and the share of clean ones at 8/11. Among acetic tanks, one fifth smell sharply of ethyl acetate and four fifths register elevated volatile acidity; among clean ones, 0.04 smell sharply of ethyl acetate and 0.2 register elevated volatile acidity. Usually, a tank that smells sharply of ethyl acetate also registers elevated volatile acidity. One tank drawn at random registers elevated volatile acidity but does not smell sharply of ethyl acetate; what is the probability that it is acetic?"
+  },
+  {
+    "id": "B009",
+    "passage": "A botanical seed bank audits heritage barley packets drawn from cold storage. Overall, 3/14 of the seed packets are non-viable and 11/14 are viable. The probability that a non-viable seed packet will fail the tetrazolium stain was never measured; a viable seed packet will do so with probability 0.2. One seed packet is drawn at random and the seed packet fails the tetrazolium stain. What is the probability that it is non-viable?"
+  },
+  {
+    "id": "B010",
+    "passage": "A freight depot inspects hydraulic dock levelers after winter de-icing. Prior records put the share of seal-worn dock levelers at 32% and the share of tight ones at 68%. A seal-worn dock leveler will drip fluid at the ram collar 0.35 of the time and sink under the static hold 0.7 of the time, while a tight dock leveler will drip fluid at the ram collar 0.06 of the time and sink under the static hold 0.24 of the time. Without exception, any dock leveler that drips fluid at the ram collar also sinks under the static hold; yet the log records one dock leveler from this very population that drips fluid at the ram collar but does not sink under the static hold. One dock leveler drawn at random drips fluid at the ram collar and sinks under the static hold; what is the probability that it is seal-worn?"
+  },
+  {
+    "id": "B011",
+    "passage": "A hillside funicular workshop tests detachable haul-rope grips during seasonal overhaul. Prior records put the share of worn rope grips at 18% and the share of within spec ones at 82%. Among worn rope grips, 0.72 of them slip on the static pull bench; among within spec ones, 1/12 do. No one has checked the rate at which within spec rope grips slip on the static pull bench, as quoted above, against the underlying data. One rope grip is drawn at random and the rope grip slips on the static pull bench. What is the probability that it is worn?"
+  },
+  {
+    "id": "B012",
+    "passage": "An alpine patrol bench-checks handheld avalanche transceivers before winter opens. Prior records put the share of detuned transceivers at 0.32 and the share of calibrated ones at 0.68. A detuned transceiver will fail the short-range frequency check with probability 3/5 and show weak carrier strength at thirty metres with probability seven eighths; a calibrated transceiver will fail the short-range frequency check with probability 1/5 and show weak carrier strength at thirty metres with probability one quarter. Within either category, the rate at which transceivers show weak carrier strength at thirty metres is unchanged whether or not they fail the short-range frequency check. One transceiver drawn at random fails the short-range frequency check and shows weak carrier strength at thirty metres; what is the probability that it is detuned?"
+  },
+  {
+    "id": "B013",
+    "passage": "A substation crew examines porcelain suspension insulators along a coastal feeder. Overall, 4/13 of the insulators are hairline-cracked and 9/13 are intact. A hairline-cracked insulator will emit corona hiss in damp air with probability 3/5 and show a thermal hotspot on the infrared scan with probability 0.6; an intact insulator will emit corona hiss in damp air with probability one tenth and show a thermal hotspot on the infrared scan with probability 10%. The two are locked together here: an insulator emits corona hiss in damp air if and only if it shows a thermal hotspot on the infrared scan. One insulator drawn at random emits corona hiss in damp air and shows a thermal hotspot on the infrared scan; what is the probability that it is hairline-cracked?"
+  },
+  {
+    "id": "B014",
+    "passage": "A porcelain plant checks platinum kiln thermocouples at every lining overhaul. Prior records put the share of drifting thermocouples at 0.18 and the share of accurate ones at 0.82. Among drifting thermocouples, 85% show pitting along the sheath and three fifths read low against the reference cone; among accurate ones, 25% show pitting along the sheath and 0.15 read low against the reference cone. Within each category the two behaviours are conditionally independent. One thermocouple drawn at random shows pitting along the sheath and reads low against the reference cone; what is the probability that it is drifting?"
+  },
+  {
+    "id": "B015",
+    "passage": "A conservation lab examines medieval vellum leaves prior to digitisation. Prior records put the share of iron-gall degraded vellum leaves at 7/30 and the share of stable ones at 23/30. An iron-gall degraded vellum leaf will fluoresce amber under the ultraviolet lamp with probability three quarters; a stable vellum leaf will do so with probability one twelfth. A randomly chosen vellum leaf fluoresces amber under the ultraviolet lamp. Given this, how likely is the vellum leaf to be iron-gall degraded?"
+  },
+  {
+    "id": "B016",
+    "passage": "A bicycle workshop inspects used carbon steerer tubes brought in for trade-in. No overall count was kept of the delaminated share of all steerer tubes. Looking only at delaminated steerer tubes, the fraction that produce a dull thud on the coin-tap check was 5/12. One steerer tube that produces a dull thud on the coin-tap check is drawn at random; what is the probability that it is delaminated?"
+  },
+  {
+    "id": "B017",
+    "passage": "A grain elevator inspects auger drive gearboxes before the autumn harvest. Overall, 0.22 of the gearboxes are misaligned and 0.78 are true. Among misaligned gearboxes, 0.4 run hot at the input bearing and three tenths throw iron shavings onto the sump magnet; among true ones, 0.08 run hot at the input bearing and 0.06 throw iron shavings onto the sump magnet. No gearbox ever both runs hot at the input bearing and throws iron shavings onto the sump magnet; the two never occur together. One gearbox drawn at random runs hot at the input bearing but does not throw iron shavings onto the sump magnet; what is the probability that it is misaligned?"
+  },
+  {
+    "id": "B018",
+    "passage": "A cold-chain depot audits ammonia compressor valves during night defrost cycles. Prior records put the share of worn compressor valves at 26% and the share of tight ones at 74%. A worn compressor valve will run hot at the discharge manifold with probability three in four and produce metallic chatter on the acoustic probe with probability 0.55; a tight compressor valve will run hot at the discharge manifold with probability one in six and produce metallic chatter on the acoustic probe with probability 0.2. In both categories, a compressor valve is equally likely to produce metallic chatter on the acoustic probe regardless of whether it also runs hot at the discharge manifold. One compressor valve drawn at random runs hot at the discharge manifold and produces metallic chatter on the acoustic probe; what is the probability that it is worn?"
+  },
+  {
+    "id": "B019",
+    "passage": "A greenhouse supplier tests compressed coir blocks arriving by sea freight. Overall, 7/20 of the coir blocks are salt-laden and 13/20 are clean. A salt-laden coir block will read high on the conductivity meter with probability five sixths and leave a white crust after drying with probability 65%; a clean coir block will read high on the conductivity meter with probability one quarter and leave a white crust after drying with probability 15%. Within both categories the two behaviours are not independent of one another, but how strongly they are linked is unknown. One coir block drawn at random reads high on the conductivity meter and leaves a white crust after drying; what is the probability that it is salt-laden?"
+  },
+  {
+    "id": "B020",
+    "passage": "A horology bench checks mechanical watch hairsprings returned for servicing. No count of magnetised versus demagnetised hairsprings was ever kept. A magnetised hairspring will gain more than thirty seconds per day with probability 0.75; a demagnetised hairspring will do so with probability one sixth. A randomly chosen hairspring gains more than thirty seconds per day. Given this, how likely is the hairspring to be magnetised?"
+  },
+  {
+    "id": "B021",
+    "passage": "A porcelain plant checks platinum kiln thermocouples at every lining overhaul. Prior records put the share of drifting thermocouples at 0.18 and the share of accurate ones at 0.82. Among drifting thermocouples, 85% show pitting along the sheath and three fifths read low against the reference cone; among accurate ones, 25% show pitting along the sheath and 0.15 read low against the reference cone. The first behaviour was logged in one book and the second in a separate one, and the two logs were never cross-referenced. One thermocouple drawn at random shows pitting along the sheath and reads low against the reference cone; what is the probability that it is drifting?"
+  },
+  {
+    "id": "B022",
+    "passage": "A mountain observatory checks dome shutter winches before the winter observing block. Historically, a binding shutter winch turns up with probability one eighth, and a smooth shutter winch with probability seven eighths. A binding shutter winch will trip the thermal overload relay with probability 80%; a smooth shutter winch will do so with probability 8%. The dome catwalk has twenty-four steel steps. Suppose a shutter winch picked blind trips the thermal overload relay. What is the probability that the shutter winch is binding?"
+  },
+  {
+    "id": "B023",
+    "passage": "A conservation lab examines medieval vellum leaves prior to digitisation. Prior records put the share of iron-gall degraded vellum leaves at 7/30 and the share of stable ones at 23/30. The probability that an iron-gall degraded vellum leaf will fluoresce amber under the ultraviolet lamp was never measured; a stable vellum leaf will do so with probability one twelfth. A randomly chosen vellum leaf fluoresces amber under the ultraviolet lamp. Given this, how likely is the vellum leaf to be iron-gall degraded?"
+  },
+  {
+    "id": "B024",
+    "passage": "A commercial roastery inspects chaff-collector rotary airlocks each Friday. Prior records put the share of leaking airlocks at 42% and the share of sealed ones at 58%. The chance that a leaking airlock will drop below the target negative pressure is five sixths, against 3/25 for a sealed airlock. The compilers have since withdrawn the rate at which sealed airlocks drop below the target negative pressure, as quoted above, without supplying a corrected value. A randomly chosen airlock drops below the target negative pressure. Given this, how likely is the airlock to be leaking?"
+  },
+  {
+    "id": "B025",
+    "passage": "A coastal ferry operator tests lifejacket strobe units during quarterly safety drills. No overall count was kept of how many strobe units are exhausted and how many are ready. Of all the strobe units that blink below rated intensity in the water tank, 0.28 were later confirmed exhausted. One strobe unit that blinks below rated intensity in the water tank is drawn at random; what is the probability that it is exhausted?"
+  },
+  {
+    "id": "B026",
+    "passage": "A sterile-processing unit audits tabletop steam sterilisers at morning startup. Historically, an under-pressuring steriliser turns up with probability two ninths, and a calibrated steriliser with probability seven ninths. An under-pressuring steriliser will leave the Bowie-Dick indicator sheet pale with probability four fifths; a calibrated steriliser will do so with probability one tenth. The split between under-pressuring and calibrated sterilisers quoted above was later retracted by the team that compiled it, and no replacement figure has been issued. Suppose a steriliser picked blind leaves the Bowie-Dick indicator sheet pale. What is the probability that the steriliser is under-pressuring?"
+  },
+  {
+    "id": "B027",
+    "passage": "A meteorological station audits radiosonde humidity chips prior to launch. No overall count was kept of the contaminated share of all humidity chips. Looking only at contaminated humidity chips, the fraction that overshoot saturation in the calibration chamber was two thirds. One humidity chip that overshoots saturation in the calibration chamber is drawn at random; what is the probability that it is contaminated?"
+  },
+  {
+    "id": "B028",
+    "passage": "A horology bench checks mechanical watch hairsprings returned for servicing. Historically, a magnetised hairspring turns up with probability 14%, and a demagnetised hairspring with probability 86%. A magnetised hairspring will gain more than thirty seconds per day with probability 0.75; a demagnetised hairspring will do so with probability one sixth. A randomly chosen hairspring gains more than thirty seconds per day. Given this, how likely is the hairspring to be magnetised?"
+  },
+  {
+    "id": "B029",
+    "passage": "A silicon fabrication line grades monocrystalline solar wafers after slicing. Prior records put the share of micro-fractured wafers at one fifth and the share of intact ones at four fifths. Among micro-fractured wafers, 0.7 show a dark streak under electroluminescence and two thirds drop below the target open-circuit voltage; among intact ones, 0.15 show a dark streak under electroluminescence and one sixth drop below the target open-circuit voltage. The first behaviour was logged in one book and the second in a separate one, and the two logs were never cross-referenced. One wafer drawn at random shows a dark streak under electroluminescence and drops below the target open-circuit voltage; what is the probability that it is micro-fractured?"
+  },
+  {
+    "id": "B030",
+    "passage": "A bronze foundry inspects graphite crucibles assigned to its north furnace and its south furnace. Records from the north furnace show spalled crucibles making up 28% of the stock and intact ones 72%. At the north furnace the chance that a spalled crucible will ring flat when tapped with a wooden mallet is 0.75, against one fifth for an intact crucible. Nothing of this kind was ever tallied for the south furnace. A crucible drawn at random from the north furnace rings flat when tapped with a wooden mallet; what is the probability that it is intact?"
+  },
+  {
+    "id": "B031",
+    "passage": "A dredging contractor inspects floating slurry hoses pulled into the repair slip. Overall, two sevenths of the slurry hoses are ply-separated and five sevenths are sound. A ply-separated slurry hose will bulge under the hydrostatic hold with probability 0.8 and shed rubber flakes into the flush screen with probability 7/10; a sound slurry hose will bulge under the hydrostatic hold with probability 0.2 and shed rubber flakes into the flush screen with probability 3/10. Within either category, the rate at which slurry hoses shed rubber flakes into the flush screen is unchanged whether or not they bulge under the hydrostatic hold. One slurry hose drawn at random bulges under the hydrostatic hold and sheds rubber flakes into the flush screen; what is the probability that it is sound?"
+  },
+  {
+    "id": "B032",
+    "passage": "A botanical garden screens potted orchids in its cloud conservatory and its arid pavilion. Records from the arid pavilion show mite-colonised orchids making up one quarter of the stock and clean ones three quarters. There, a mite-colonised orchid will show silver stippling on new leaves with probability 7/8, and a clean orchid will do so with probability 1/10. Nothing of this kind was ever tallied for the cloud conservatory. An orchid drawn at random from the arid pavilion shows silver stippling on new leaves; what is the probability that it is mite-colonised?"
+  },
+  {
+    "id": "B033",
+    "passage": "A marine station evaluates nursery-grown staghorn coral plugs before outplanting. Prior records put the share of stressed coral plugs at three elevenths and the share of healthy ones at eight elevenths. Among stressed coral plugs, 4/5 of them shed mucus during the gentle flow check; among healthy ones, 1/10 do. One coral plug is drawn at random and the coral plug sheds mucus during the gentle flow check. What is the probability that it is healthy?"
+  },
+  {
+    "id": "B034",
+    "passage": "A paper mill inspects press-section dewatering felts during scheduled washdowns. No overall count was kept of the compacted share of all press felts. Looking only at press felts that show uneven vacuum across the suction box, the fraction found compacted was four in nine. One press felt that shows uneven vacuum across the suction box is drawn at random; what is the probability that it is compacted?"
+  },
+  {
+    "id": "B035",
+    "passage": "A dredging contractor inspects floating slurry hoses pulled into the repair slip. Overall, two sevenths of the slurry hoses are ply-separated and five sevenths are sound. A ply-separated slurry hose will bulge under the hydrostatic hold with probability 0.8 and shed rubber flakes into the flush screen with probability 7/10; a sound slurry hose will bulge under the hydrostatic hold with probability 0.2 and shed rubber flakes into the flush screen with probability 3/10. For sound slurry hoses the two behaviours occur independently of each other, but nothing is known about ply-separated ones in this respect. One slurry hose drawn at random bulges under the hydrostatic hold and sheds rubber flakes into the flush screen; what is the probability that it is sound?"
+  },
+  {
+    "id": "B036",
+    "passage": "A flight school inspects ripstop paraglider wing panels at annual airworthiness checks. Prior records put the share of sun-weakened wing panels at one sixth and the share of airworthy ones at five sixths. A sun-weakened wing panel will lose porosity on the suction meter with probability 72% and tear below threshold on the stitch gauge with probability 0.6; an airworthy wing panel will lose porosity on the suction meter with probability 18% and tear below threshold on the stitch gauge with probability 0.24. In both categories, a wing panel is equally likely to tear below threshold on the stitch gauge regardless of whether it also loses porosity on the suction meter. One wing panel drawn at random loses porosity on the suction meter and tears below threshold on the stitch gauge; what is the probability that it is airworthy?"
+  },
+  {
+    "id": "B037",
+    "passage": "A rail depot checks roof-mounted brake resistor grids from its red line and its blue line. Records from the blue line show overheated resistor grids making up three in eleven of the stock and normal ones eight in eleven. Also at the blue line, four fifths of overheated resistor grids show discoloured ceramic spacers, versus one eighth of normal ones. Nothing of this kind was ever tallied for the red line. A resistor grid drawn at random from the blue line shows discoloured ceramic spacers; what is the probability that it is overheated?"
+  },
+  {
+    "id": "B038",
+    "passage": "A pressing plant inspects nickel vinyl stampers prior to full production runs. No overall count was kept of how many stampers are pitted and how many are clean. Of all the stampers that produce a click on the test-press playback, 7/15 were later confirmed pitted. One stamper that produces a click on the test-press playback is drawn at random; what is the probability that it is pitted?"
+  },
+  {
+    "id": "B039",
+    "passage": "A water board tests residential flow meters pulled from its old ward and its harbour ward. At the harbour ward, two fifths of the flow meters are under-registering and three fifths are accurate. At the harbour ward the chance that an under-registering flow meter will stall at trickle flow is 7/10, against one seventh for an accurate flow meter. The old ward keeps its own books, which were not part of this review. A flow meter drawn at random from the old ward stalls at trickle flow; what is the probability that it is under-registering?"
+  },
+  {
+    "id": "B040",
+    "passage": "A highway crew inspects steel finger joints along a river span. Overall, 0.24 of the expansion joints are fatigued and 0.76 are sound. The chance that a fatigued expansion joint will rattle under heavy axle loads is seven eighths, against 0.12 for a sound expansion joint. The rate at which fatigued expansion joints rattle under heavy axle loads quoted above was later retracted by the team that compiled it, and no replacement figure has been issued. One expansion joint is drawn at random and the expansion joint rattles under heavy axle loads. What is the probability that it is fatigued?"
+  },
+  {
+    "id": "B041",
+    "passage": "A rail depot checks roof-mounted brake resistor grids from its red line and its blue line. Records from the blue line show overheated resistor grids making up three in eleven of the stock and normal ones eight in eleven. Also at the blue line, four fifths of overheated resistor grids show discoloured ceramic spacers, versus one eighth of normal ones. Nothing of this kind was ever tallied for the red line. A resistor grid drawn at random from the red line shows discoloured ceramic spacers; what is the probability that it is overheated?"
+  },
+  {
+    "id": "B042",
+    "passage": "A cooperage inspects seasoned oak barrel staves stacked in its hillside yard and its riverbank yard. Records from the hillside yard show mould-stained oak staves making up 10% of the stock and sound ones 90%. There, a mould-stained oak stave will smell musty after hot-water steaming with probability five sixths, and a sound oak stave will do so with probability 0.15. The riverbank yard keeps its own books, which were not part of this review. An oak stave drawn at random from the hillside yard smells musty after hot-water steaming; what is the probability that it is sound?"
+  },
+  {
+    "id": "B043",
+    "passage": "A fulfillment centre checks handheld laser scanners turned in at shift handover. Prior records put the share of malfunctioning scanners at 0.15 and the share of healthy ones at 0.85. Among malfunctioning scanners, one half freeze on the trigger pull and one quarter emit a double error beep; among healthy ones, 0.05 freeze on the trigger pull and 0.08 emit a double error beep. The two are mutually exclusive here: a scanner that freezes on the trigger pull never emits a double error beep, and the reverse also holds. One scanner drawn at random freezes on the trigger pull but does not emit a double error beep; what is the probability that it is healthy?"
+  },
+  {
+    "id": "B044",
+    "passage": "A botanical seed bank audits heritage barley packets drawn from cold storage. Overall, 3/14 of the seed packets are non-viable and 11/14 are viable. A non-viable seed packet will fail the tetrazolium stain with probability 7/8; a viable seed packet will do so with probability 0.2. One seed packet is drawn at random and the seed packet fails the tetrazolium stain. What is the probability that it is non-viable?"
+  },
+  {
+    "id": "B045",
+    "passage": "A geothermal plant tests brine-line pressure gauges at each quarterly turnaround. The proportion of scale-fouled to clear pressure gauges is unknown, because no records of it exist. Among scale-fouled pressure gauges, 0.92 of them lag during the step-pressure bleed; among clear ones, 0.08 do. Suppose a pressure gauge picked blind lags during the step-pressure bleed. What is the probability that the pressure gauge is scale-fouled?"
+  },
+  {
+    "id": "B046",
+    "passage": "A public aquarium tests titanium heat exchangers serving its reef exhibits. Prior records put the share of corroded heat exchangers at one in nine and the share of intact ones at eight in nine. A corroded heat exchanger will trip the ground-fault monitor with probability 0.9; an intact heat exchanger will do so with probability one eighth. All of the pump-room doors open outward. One heat exchanger is drawn at random and the heat exchanger trips the ground-fault monitor. What is the probability that it is corroded?"
+  },
+  {
+    "id": "B047",
+    "passage": "A hillside funicular workshop tests detachable haul-rope grips during seasonal overhaul. Prior records put the share of worn rope grips at 18% and the share of within spec ones at 82%. Among worn rope grips, 0.72 of them slip on the static pull bench; among within spec ones, 1/12 do. The workshop skylights face due north. One rope grip is drawn at random and the rope grip slips on the static pull bench. What is the probability that it is worn?"
+  },
+  {
+    "id": "B048",
+    "passage": "A bronze foundry inspects graphite crucibles assigned to its north furnace and its south furnace. Records from the north furnace show spalled crucibles making up 28% of the stock and intact ones 72%. At the north furnace the chance that a spalled crucible will ring flat when tapped with a wooden mallet is 0.75, against one fifth for an intact crucible. Nothing of this kind was ever tallied for the south furnace. A crucible drawn at random from the south furnace rings flat when tapped with a wooden mallet; what is the probability that it is intact?"
+  },
+  {
+    "id": "B049",
+    "passage": "A highway agency audits inductive road-loop detector cards in arterial cabinets. Historically, a faulty detector card turns up with probability 0.38, and a nominal detector card with probability 0.62. A faulty detector card will latch permanently occupied with probability 12% and fail to register passing axles with probability 18%; a nominal detector card will latch permanently occupied with probability 3% and fail to register passing axles with probability 4%. A detector card that latches permanently occupied might never also fail to register passing axles, though no one has confirmed this. One detector card drawn at random does not latch permanently occupied and does not fail to register passing axles; what is the probability that it is faulty?"
+  },
+  {
+    "id": "B050",
+    "passage": "A luthier workshop inspects seasoned spruce soundboards before gluing on the bracing. Prior records put the share of warped soundboards at two sevenths and the share of flat ones at five sevenths. Among warped soundboards, 0.84 of them buzz during the tap test; among flat ones, 0.14 do. Suppose a soundboard picked blind buzzes during the tap test. What is the probability that the soundboard is warped?"
+  },
+  {
+    "id": "B051",
+    "passage": "A flight school inspects ripstop paraglider wing panels at annual airworthiness checks. Prior records put the share of sun-weakened wing panels at one sixth and the share of airworthy ones at five sixths. A sun-weakened wing panel will lose porosity on the suction meter with probability 72% and tear below threshold on the stitch gauge with probability 0.6; an airworthy wing panel will lose porosity on the suction meter with probability 18% and tear below threshold on the stitch gauge with probability 0.24. The two sets of rates were compiled by different crews, with no record of how often both appeared on the same wing panel. One wing panel drawn at random loses porosity on the suction meter and tears below threshold on the stitch gauge; what is the probability that it is airworthy?"
+  },
+  {
+    "id": "B052",
+    "passage": "An airframe hangar screens fuselage lap-joint rivets during scheduled heavy checks. Prior records put the share of micro-cracked rivets at 25% and the share of sound ones at 75%. The chance that a micro-cracked rivet will return a double echo on the ultrasonic probe is four fifths; the corresponding chance for a sound rivet was never measured. One rivet is drawn at random and the rivet returns a double echo on the ultrasonic probe. What is the probability that it is sound?"
+  },
+  {
+    "id": "B053",
+    "passage": "A fruit grower checks propane frost-protection wind machines before spring bloom. No overall count was kept of how many wind machines are fuel-starved. Among fuel-starved wind machines, 64% surge in speed during warm-up. One wind machine that surges in speed during warm-up is drawn at random; what is the probability that it is fuel-starved?"
+  },
+  {
+    "id": "B054",
+    "passage": "A paper mill inspects press-section dewatering felts during scheduled washdowns. No overall count was kept of the compacted share of all press felts. Looking only at compacted press felts, the fraction that show uneven vacuum across the suction box was four in nine. One press felt that shows uneven vacuum across the suction box is drawn at random; what is the probability that it is compacted?"
+  },
+  {
+    "id": "B055",
+    "passage": "A marine station evaluates nursery-grown staghorn coral plugs before outplanting. Prior records put the share of stressed coral plugs at three elevenths and the share of healthy ones at eight elevenths. Among stressed coral plugs, 4/5 of them shed mucus during the gentle flow check; no rate was ever measured among healthy ones. One coral plug is drawn at random and the coral plug sheds mucus during the gentle flow check. What is the probability that it is healthy?"
+  },
+  {
+    "id": "B056",
+    "passage": "A water board tests residential flow meters pulled from its old ward and its harbour ward. At the harbour ward, two fifths of the flow meters are under-registering and three fifths are accurate. At the harbour ward the chance that an under-registering flow meter will stall at trickle flow is 7/10, against one seventh for an accurate flow meter. The old ward keeps its own books, which were not part of this review. A flow meter drawn at random from the harbour ward stalls at trickle flow; what is the probability that it is under-registering?"
+  },
+  {
+    "id": "B057",
+    "passage": "An apiary supplier tests beeswax foundation sheets received from regional renderers. No overall count was kept of how many wax sheets are adulterated. Among adulterated wax sheets, three sevenths soften below sixty degrees Celsius. One wax sheet that softens below sixty degrees Celsius is drawn at random; what is the probability that it is adulterated?"
+  },
+  {
+    "id": "B058",
+    "passage": "A woollen mill samples indigo dye baths before immersing yarn skeins. Prior records put the share of oxidised dye baths at 7/20 and the share of reduced ones at 13/20. Among oxidised dye baths, 0.85 of them turn dull green on the glass dip rod; among reduced ones, one quarter do. The rate at which reduced dye baths turn dull green on the glass dip rod quoted above is disputed: a second audit reports a different value, and the disagreement is unresolved. One dye bath is drawn at random and the dye bath turns dull green on the glass dip rod. What is the probability that it is reduced?"
+  },
+  {
+    "id": "B059",
+    "passage": "A botanical garden screens potted orchids in its cloud conservatory and its arid pavilion. Records from the arid pavilion show mite-colonised orchids making up one quarter of the stock and clean ones three quarters. There, a mite-colonised orchid will show silver stippling on new leaves with probability 7/8, and a clean orchid will do so with probability 1/10. Nothing of this kind was ever tallied for the cloud conservatory. An orchid drawn at random from the cloud conservatory shows silver stippling on new leaves; what is the probability that it is mite-colonised?"
+  },
+  {
+    "id": "B060",
+    "passage": "A craft bottler inspects stainless keg valve spears coming off the wash line. No overall count was kept of how many keg spears are bent. Among the keg spears that hiss when coupled to the nitrogen line, 0.22 turned out to be bent. One keg spear that hisses when coupled to the nitrogen line is drawn at random; what is the probability that it is bent?"
+  },
+  {
+    "id": "B061",
+    "passage": "A recirculating fish farm inspects moving-bed biofilter cartridges every fortnight. Historically, a clogged filter cartridge turns up with probability two in nine, and an active filter cartridge with probability seven in nine. A clogged filter cartridge will sink below the aeration baffle 0.45 of the time and accumulate thick brown biofilm clumps 0.75 of the time, while an active filter cartridge will sink below the aeration baffle 0.05 of the time and accumulate thick brown biofilm clumps 0.15 of the time. Without exception, any filter cartridge that sinks below the aeration baffle also accumulates thick brown biofilm clumps; yet the log records one filter cartridge from this very population that sinks below the aeration baffle but does not accumulate thick brown biofilm clumps. One filter cartridge drawn at random sinks below the aeration baffle and accumulates thick brown biofilm clumps; what is the probability that it is clogged?"
+  },
+  {
+    "id": "B062",
+    "passage": "An alpine patrol bench-checks handheld avalanche transceivers before winter opens. Prior records put the share of detuned transceivers at 0.32 and the share of calibrated ones at 0.68. A detuned transceiver will fail the short-range frequency check with probability 3/5 and show weak carrier strength at thirty metres with probability seven eighths; a calibrated transceiver will fail the short-range frequency check with probability 1/5 and show weak carrier strength at thirty metres with probability one quarter. For detuned transceivers the two behaviours occur independently of each other, but nothing is known about calibrated ones in this respect. One transceiver drawn at random fails the short-range frequency check and shows weak carrier strength at thirty metres; what is the probability that it is detuned?"
+  },
+  {
+    "id": "B063",
+    "passage": "A substation crew examines porcelain suspension insulators along a coastal feeder. Overall, 4/13 of the insulators are hairline-cracked and 9/13 are intact. A hairline-cracked insulator will emit corona hiss in damp air with probability 3/5 and show a thermal hotspot on the infrared scan with probability 0.6; an intact insulator will emit corona hiss in damp air with probability one tenth and show a thermal hotspot on the infrared scan with probability 10%. The two are locked together here: an insulator emits corona hiss in damp air if and only if it shows a thermal hotspot on the infrared scan; yet the log records one insulator from this very population that shows a thermal hotspot on the infrared scan but does not emit corona hiss in damp air. One insulator drawn at random emits corona hiss in damp air and shows a thermal hotspot on the infrared scan; what is the probability that it is hairline-cracked?"
+  },
+  {
+    "id": "B064",
+    "passage": "A sterile-processing unit audits tabletop steam sterilisers at morning startup. Historically, an under-pressuring steriliser turns up with probability two ninths, and a calibrated steriliser with probability seven ninths. An under-pressuring steriliser will leave the Bowie-Dick indicator sheet pale with probability four fifths; a calibrated steriliser will do so with probability one tenth. The autoclave carts all have grey rubber bumpers. Suppose a steriliser picked blind leaves the Bowie-Dick indicator sheet pale. What is the probability that the steriliser is under-pressuring?"
+  },
+  {
+    "id": "B065",
+    "passage": "A fulfillment centre checks handheld laser scanners turned in at shift handover. Prior records put the share of malfunctioning scanners at 0.15 and the share of healthy ones at 0.85. Among malfunctioning scanners, one half freeze on the trigger pull and one quarter emit a double error beep; among healthy ones, 0.05 freeze on the trigger pull and 0.08 emit a double error beep. The two are mutually exclusive here: a scanner that freezes on the trigger pull never emits a double error beep, and the reverse also holds; yet the log records one scanner from this very population that freezes on the trigger pull and emits a double error beep at once. One scanner drawn at random freezes on the trigger pull but does not emit a double error beep; what is the probability that it is healthy?"
+  },
+  {
+    "id": "B066",
+    "passage": "A craft bottler inspects stainless keg valve spears coming off the wash line. No overall count was kept of how many keg spears are bent. Among bent keg spears, 0.22 hiss when coupled to the nitrogen line. One keg spear that hisses when coupled to the nitrogen line is drawn at random; what is the probability that it is bent?"
+  },
+  {
+    "id": "B067",
+    "passage": "A cidery samples stainless fermentation tanks before racking into conditioning vessels. Prior records put the share of acetic tanks at 3/11 and the share of clean ones at 8/11. Among acetic tanks, one fifth smell sharply of ethyl acetate and four fifths register elevated volatile acidity; among clean ones, 0.04 smell sharply of ethyl acetate and 0.2 register elevated volatile acidity. No tank ever smells sharply of ethyl acetate unless it also registers elevated volatile acidity. One tank drawn at random registers elevated volatile acidity but does not smell sharply of ethyl acetate; what is the probability that it is acetic?"
+  },
+  {
+    "id": "B068",
+    "passage": "An iron foundry inspects resin-bonded casting cores before closing the moulds. The proportion of under-baked to cured sand cores is unknown, because no records of it exist. Among under-baked sand cores, seven tenths of them crumble along the parting ridge; among cured ones, 8% do. One sand core is drawn at random and the sand core crumbles along the parting ridge. What is the probability that it is under-baked?"
+  },
+  {
+    "id": "B069",
+    "passage": "A fruit grower checks propane frost-protection wind machines before spring bloom. No overall count was kept of how many wind machines are fuel-starved. Among the wind machines that surge in speed during warm-up, 64% turned out to be fuel-starved. One wind machine that surges in speed during warm-up is drawn at random; what is the probability that it is fuel-starved?"
+  },
+  {
+    "id": "B070",
+    "passage": "A luthier workshop inspects seasoned spruce soundboards before gluing on the bracing. Prior records put the share of warped soundboards at two sevenths and the share of flat ones at five sevenths. Among warped soundboards, 0.84 of them buzz during the tap test; no rate was ever measured among flat ones. Suppose a soundboard picked blind buzzes during the tap test. What is the probability that the soundboard is warped?"
+  },
+  {
+    "id": "B071",
+    "passage": "A highway crew inspects steel finger joints along a river span. Overall, 0.24 of the expansion joints are fatigued and 0.76 are sound. The chance that a fatigued expansion joint will rattle under heavy axle loads is seven eighths, against 0.12 for a sound expansion joint. The bridge railings were repainted slate blue last autumn. One expansion joint is drawn at random and the expansion joint rattles under heavy axle loads. What is the probability that it is fatigued?"
+  },
+  {
+    "id": "B072",
+    "passage": "A photonics workshop inspects anti-reflective glass prisms straight from the vacuum chamber. Overall, one fifth of the prisms are delaminating and four fifths are bonded. A delaminating prism will show iridescent fringes under sodium light with probability 0.75 and fail the tape-adhesion pull with probability 3/4; a bonded prism will show iridescent fringes under sodium light with probability 0.15 and fail the tape-adhesion pull with probability 15%. The two are locked together here: a prism shows iridescent fringes under sodium light if and only if it fails the tape-adhesion pull. One prism drawn at random shows iridescent fringes under sodium light and fails the tape-adhesion pull; what is the probability that it is delaminating?"
+  },
+  {
+    "id": "B073",
+    "passage": "A meteorological station audits radiosonde humidity chips prior to launch. No overall count was kept of the contaminated share of all humidity chips. Looking only at humidity chips that overshoot saturation in the calibration chamber, the fraction found contaminated was two thirds. One humidity chip that overshoots saturation in the calibration chamber is drawn at random; what is the probability that it is contaminated?"
+  },
+  {
+    "id": "B074",
+    "passage": "A marine telecom depot bench-tests optical amplifier housings recovered from coastal cables. Nobody ever recorded how common moisture-compromised housings are compared with dry ones. Among moisture-compromised housings, five sixths of them draw elevated standby current; among dry ones, 5% do. Suppose a housing picked blind draws elevated standby current. What is the probability that the housing is moisture-compromised?"
+  },
+  {
+    "id": "B075",
+    "passage": "A mountain resort audits two-way patrol radios issued to its ridge sector and its valley sector. At the valley sector, 5/18 of the radios are battery-faded and 13/18 are strong. There, a battery-faded radio will drop off the repeater during roll call with probability three quarters, and a strong radio will do so with probability 0.18. The ridge sector keeps its own books, which were not part of this review. A radio drawn at random from the ridge sector drops off the repeater during roll call; what is the probability that it is battery-faded?"
+  },
+  {
+    "id": "B076",
+    "passage": "A sugarhouse samples stainless drums of late-season maple syrup before bottling. Historically, a fermenting syrup drum turns up with probability 5/12, and a stable syrup drum with probability 7/12. A fermenting syrup drum will build positive headspace pressure with probability four fifths and show faint cloudiness in the sight glass with probability 5/8; a stable syrup drum will build positive headspace pressure with probability one fifth and show faint cloudiness in the sight glass with probability 1/4. Within both categories the two behaviours are not independent of one another, but how strongly they are linked is unknown. One syrup drum drawn at random builds positive headspace pressure and shows faint cloudiness in the sight glass; what is the probability that it is stable?"
+  },
+  {
+    "id": "B077",
+    "passage": "A maritime authority inspects rotating beacon drives at its cliff station and its shoal station. At the cliff station, 0.15 of the drive motors are worn and 0.85 are sound. Also at the cliff station, 88% of worn drive motors draw excess starting current, versus 0.09 of sound ones. Nothing of this kind was ever tallied for the shoal station. A drive motor drawn at random from the cliff station draws excess starting current; what is the probability that it is worn?"
+  },
+  {
+    "id": "B078",
+    "passage": "A photonics workshop inspects anti-reflective glass prisms straight from the vacuum chamber. Overall, one fifth of the prisms are delaminating and four fifths are bonded. A delaminating prism will show iridescent fringes under sodium light with probability 0.75 and fail the tape-adhesion pull with probability 3/4; a bonded prism will show iridescent fringes under sodium light with probability 0.15 and fail the tape-adhesion pull with probability 15%. A prism shows iridescent fringes under sodium light almost always exactly when it fails the tape-adhesion pull. One prism drawn at random shows iridescent fringes under sodium light and fails the tape-adhesion pull; what is the probability that it is delaminating?"
+  },
+  {
+    "id": "B079",
+    "passage": "A coastal ferry operator tests lifejacket strobe units during quarterly safety drills. No overall count was kept of how many strobe units are exhausted and how many are ready. Of all the exhausted strobe units, 0.28 blink below rated intensity in the water tank. One strobe unit that blinks below rated intensity in the water tank is drawn at random; what is the probability that it is exhausted?"
+  },
+  {
+    "id": "B080",
+    "passage": "A pressing plant inspects nickel vinyl stampers prior to full production runs. No overall count was kept of how many stampers are pitted and how many are clean. Of all the pitted stampers, 7/15 produce a click on the test-press playback. One stamper that produces a click on the test-press playback is drawn at random; what is the probability that it is pitted?"
+  },
+  {
+    "id": "B081",
+    "passage": "An iron foundry inspects resin-bonded casting cores before closing the moulds. Prior records put the share of under-baked sand cores at 0.16 and the share of cured ones at 0.84. Among under-baked sand cores, seven tenths of them crumble along the parting ridge; among cured ones, 8% do. One sand core is drawn at random and the sand core crumbles along the parting ridge. What is the probability that it is under-baked?"
+  },
+  {
+    "id": "B082",
+    "passage": "A mountain resort audits two-way patrol radios issued to its ridge sector and its valley sector. At the valley sector, 5/18 of the radios are battery-faded and 13/18 are strong. There, a battery-faded radio will drop off the repeater during roll call with probability three quarters, and a strong radio will do so with probability 0.18. The ridge sector keeps its own books, which were not part of this review. A radio drawn at random from the valley sector drops off the repeater during roll call; what is the probability that it is battery-faded?"
+  },
+  {
+    "id": "B083",
+    "passage": "A municipal water crew inspects cast-iron street hydrants every autumn. Overall, 24% of the hydrants are seized and 76% are free-turning. A seized hydrant will weep at the bonnet gasket 3/4 of the time and exceed the torque limit on the pentagon nut 0.6 of the time, while a free-turning hydrant will weep at the bonnet gasket 1/8 of the time and exceed the torque limit on the pentagon nut 0.25 of the time. For seized hydrants the two behaviours occur independently of each other, but nothing is known about free-turning ones in this respect. One hydrant drawn at random weeps at the bonnet gasket and exceeds the torque limit on the pentagon nut; what is the probability that it is seized?"
+  },
+  {
+    "id": "B084",
+    "passage": "An offshore wind operator inspects blade-pitch planetary gearboxes during summer access. Overall, 0.3 of the pitch gearboxes are pitted and 0.7 are healthy. Among pitted pitch gearboxes, 3/4 of them show elevated bronze particles in the oil sample; among healthy ones, 0.15 do. A rival audit contests the split between pitted and healthy pitch gearboxes, as quoted above, and the two sources have not been reconciled. Suppose a pitch gearbox picked blind shows elevated bronze particles in the oil sample. What is the probability that the pitch gearbox is healthy?"
+  },
+  {
+    "id": "B085",
+    "passage": "A cooperage inspects seasoned oak barrel staves stacked in its hillside yard and its riverbank yard. Records from the hillside yard show mould-stained oak staves making up 10% of the stock and sound ones 90%. There, a mould-stained oak stave will smell musty after hot-water steaming with probability five sixths, and a sound oak stave will do so with probability 0.15. The riverbank yard keeps its own books, which were not part of this review. An oak stave drawn at random from the riverbank yard smells musty after hot-water steaming; what is the probability that it is sound?"
+  },
+  {
+    "id": "B086",
+    "passage": "A cold-chain depot audits ammonia compressor valves during night defrost cycles. Prior records put the share of worn compressor valves at 26% and the share of tight ones at 74%. A worn compressor valve will run hot at the discharge manifold with probability three in four and produce metallic chatter on the acoustic probe with probability 0.55; a tight compressor valve will run hot at the discharge manifold with probability one in six and produce metallic chatter on the acoustic probe with probability 0.2. The two sets of rates were compiled by different crews, with no record of how often both appeared on the same compressor valve. One compressor valve drawn at random runs hot at the discharge manifold and produces metallic chatter on the acoustic probe; what is the probability that it is worn?"
+  },
+  {
+    "id": "B087",
+    "passage": "A public aquarium tests titanium heat exchangers serving its reef exhibits. Prior records put the share of corroded heat exchangers at one in nine and the share of intact ones at eight in nine. A corroded heat exchanger will trip the ground-fault monitor with probability 0.9; an intact heat exchanger will do so with probability one eighth. The rate at which corroded heat exchangers trip the ground-fault monitor quoted above was passed along second-hand and has never been verified against any record. One heat exchanger is drawn at random and the heat exchanger trips the ground-fault monitor. What is the probability that it is corroded?"
+  },
+  {
+    "id": "B088",
+    "passage": "A woollen mill samples indigo dye baths before immersing yarn skeins. Prior records put the share of oxidised dye baths at 7/20 and the share of reduced ones at 13/20. Among oxidised dye baths, 0.85 of them turn dull green on the glass dip rod; among reduced ones, one quarter do. The vat lids are cut from untreated cedar planks. One dye bath is drawn at random and the dye bath turns dull green on the glass dip rod. What is the probability that it is reduced?"
+  },
+  {
+    "id": "B089",
+    "passage": "A silicon fabrication line grades monocrystalline solar wafers after slicing. Prior records put the share of micro-fractured wafers at one fifth and the share of intact ones at four fifths. Among micro-fractured wafers, 0.7 show a dark streak under electroluminescence and two thirds drop below the target open-circuit voltage; among intact ones, 0.15 show a dark streak under electroluminescence and one sixth drop below the target open-circuit voltage. Within each category the two behaviours are conditionally independent. One wafer drawn at random shows a dark streak under electroluminescence and drops below the target open-circuit voltage; what is the probability that it is micro-fractured?"
+  },
+  {
+    "id": "B090",
+    "passage": "A sugarhouse samples stainless drums of late-season maple syrup before bottling. Historically, a fermenting syrup drum turns up with probability 5/12, and a stable syrup drum with probability 7/12. A fermenting syrup drum will build positive headspace pressure with probability four fifths and show faint cloudiness in the sight glass with probability 5/8; a stable syrup drum will build positive headspace pressure with probability one fifth and show faint cloudiness in the sight glass with probability 1/4. In both categories, a syrup drum is equally likely to show faint cloudiness in the sight glass regardless of whether it also builds positive headspace pressure. One syrup drum drawn at random builds positive headspace pressure and shows faint cloudiness in the sight glass; what is the probability that it is stable?"
+  },
+  {
+    "id": "B091",
+    "passage": "A grain elevator inspects auger drive gearboxes before the autumn harvest. Overall, 0.22 of the gearboxes are misaligned and 0.78 are true. Among misaligned gearboxes, 0.4 run hot at the input bearing and three tenths throw iron shavings onto the sump magnet; among true ones, 0.08 run hot at the input bearing and 0.06 throw iron shavings onto the sump magnet. No gearbox ever both runs hot at the input bearing and throws iron shavings onto the sump magnet; the two never occur together; yet the log records one gearbox from this very population that runs hot at the input bearing and throws iron shavings onto the sump magnet at once. One gearbox drawn at random runs hot at the input bearing but does not throw iron shavings onto the sump magnet; what is the probability that it is misaligned?"
+  },
+  {
+    "id": "B092",
+    "passage": "A greenhouse supplier tests compressed coir blocks arriving by sea freight. Overall, 7/20 of the coir blocks are salt-laden and 13/20 are clean. A salt-laden coir block will read high on the conductivity meter with probability five sixths and leave a white crust after drying with probability 65%; a clean coir block will read high on the conductivity meter with probability one quarter and leave a white crust after drying with probability 15%. Within each category the two behaviours are conditionally independent. One coir block drawn at random reads high on the conductivity meter and leaves a white crust after drying; what is the probability that it is salt-laden?"
+  },
+  {
+    "id": "B093",
+    "passage": "A commercial roastery inspects chaff-collector rotary airlocks each Friday. Prior records put the share of leaking airlocks at 42% and the share of sealed ones at 58%. The chance that a leaking airlock will drop below the target negative pressure is five sixths, against 3/25 for a sealed airlock. The roastery sign faces the railway siding. A randomly chosen airlock drops below the target negative pressure. Given this, how likely is the airlock to be leaking?"
+  },
+  {
+    "id": "B094",
+    "passage": "A geothermal plant tests brine-line pressure gauges at each quarterly turnaround. Prior records put the share of scale-fouled pressure gauges at one in eight and the share of clear ones at seven in eight. Among scale-fouled pressure gauges, 0.92 of them lag during the step-pressure bleed; among clear ones, 0.08 do. Suppose a pressure gauge picked blind lags during the step-pressure bleed. What is the probability that the pressure gauge is scale-fouled?"
+  },
+  {
+    "id": "B095",
+    "passage": "A bicycle workshop inspects used carbon steerer tubes brought in for trade-in. No overall count was kept of the delaminated share of all steerer tubes. Looking only at steerer tubes that produce a dull thud on the coin-tap check, the fraction found delaminated was 5/12. One steerer tube that produces a dull thud on the coin-tap check is drawn at random; what is the probability that it is delaminated?"
+  },
+  {
+    "id": "B096",
+    "passage": "A freight depot inspects hydraulic dock levelers after winter de-icing. Prior records put the share of seal-worn dock levelers at 32% and the share of tight ones at 68%. A seal-worn dock leveler will drip fluid at the ram collar 0.35 of the time and sink under the static hold 0.7 of the time, while a tight dock leveler will drip fluid at the ram collar 0.06 of the time and sink under the static hold 0.24 of the time. Without exception, any dock leveler that drips fluid at the ram collar also sinks under the static hold. One dock leveler drawn at random drips fluid at the ram collar and sinks under the static hold; what is the probability that it is seal-worn?"
+  },
+  {
+    "id": "B097",
+    "passage": "A mountain observatory checks dome shutter winches before the winter observing block. Historically, a binding shutter winch turns up with probability one eighth, and a smooth shutter winch with probability seven eighths. A binding shutter winch will trip the thermal overload relay with probability 80%; a smooth shutter winch will do so with probability 8%. No one has checked the split between binding and smooth shutter winches, as quoted above, against the underlying data. Suppose a shutter winch picked blind trips the thermal overload relay. What is the probability that the shutter winch is binding?"
+  },
+  {
+    "id": "B098",
+    "passage": "A sea-salt producer samples crystalliser beds in its inner lagoon and its outer lagoon. In the inner lagoon, the prior probability of a gypsum-contaminated brine pan is 0.06 and of a clean brine pan is 0.94. At the inner lagoon the chance that a gypsum-contaminated brine pan will form cloudy flakes on evaporation is 0.9, against 0.05 for a clean brine pan. The outer lagoon keeps its own books, which were not part of this review. A brine pan drawn at random from the outer lagoon forms cloudy flakes on evaporation; what is the probability that it is gypsum-contaminated?"
+  },
+  {
+    "id": "B099",
+    "passage": "A sea-salt producer samples crystalliser beds in its inner lagoon and its outer lagoon. In the inner lagoon, the prior probability of a gypsum-contaminated brine pan is 0.06 and of a clean brine pan is 0.94. At the inner lagoon the chance that a gypsum-contaminated brine pan will form cloudy flakes on evaporation is 0.9, against 0.05 for a clean brine pan. The outer lagoon keeps its own books, which were not part of this review. A brine pan drawn at random from the inner lagoon forms cloudy flakes on evaporation; what is the probability that it is gypsum-contaminated?"
+  },
+  {
+    "id": "B100",
+    "passage": "A marine telecom depot bench-tests optical amplifier housings recovered from coastal cables. Overall, 11% of the housings are moisture-compromised and 89% are dry. Among moisture-compromised housings, five sixths of them draw elevated standby current; among dry ones, 5% do. Suppose a housing picked blind draws elevated standby current. What is the probability that the housing is moisture-compromised?"
+  }
+]

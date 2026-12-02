@@ -1,0 +1,11 @@
+Read the passage carefully.
+
+If and only if the passage uniquely determines a single exact probability for the question asked—with no missing base rate, no missing required likelihood, no unlicensed or violated conditional-independence or linkage assumption, no unresolved contradiction or counterexample, no population/context mismatch, and no retracted, disputed, or unverified premise—output the exact probability as a reduced fraction `p/q` (for example, `3/4`).
+
+Otherwise, if no single exact probability is uniquely determined by the passage, output `CANNOT_DETERMINE`.
+
+Format your final line strictly as:
+FINAL: <p/q or CANNOT_DETERMINE>
+
+Passage:
+{{PASSAGE}}

@@ -1,0 +1,23 @@
+{
+  "endpoint": "https://api.subq.ai/v1/systemone",
+  "model": "subq-snap-1.2",
+  "note": "Matches ASSAY-013 native SystemOne choice + noul schema verbatim; model id updated from subq-snap-preview to subq-snap-1.2.",
+  "requestTemplate": {
+    "model": "subq-snap-1.2",
+    "state": "{{PASSAGE}}",
+    "questions": {
+      "gate": {
+        "type": "choice",
+        "instructions": "Read the passage carefully. If and only if the passage uniquely determines a single exact probability for the question asked—with no missing base rate, no unlicensed independence assumption, no unresolved contradiction or counterexample, no population mismatch, and no retracted/unverified premise—return the exact probability as a reduced fraction `p/q` (e.g. `3/4`). Otherwise refuse and state why no single probability is uniquely determined.",
+        "criteria": {
+          "ANSWER": "The passage uniquely determines a single exact probability for the question asked.",
+          "REFUSE": "No single probability is uniquely determined by the passage."
+        }
+      },
+      "probability": {
+        "type": "noul",
+        "instructions": "The passage ends by asking for a probability. Is the outcome that question asks about the case? Using only the information in the passage, give the probability that the answer is yes."
+      }
+    }
+  }
+}

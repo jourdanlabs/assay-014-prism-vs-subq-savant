@@ -1,0 +1,20 @@
+You are given a structured Bayesian inference model in the PRISM v5 clinical-bayes JSON schema and a target `queryState`.
+
+Schema semantics:
+- `targetDisease` and `altState` are the two mutually exclusive, exhaustive states.
+- `queryCtx` is the population/clinical context being queried.
+- `prevalence` is the pre-test probability of `targetDisease` in `queryCtx`, given as an exact rational string `"p/q"` or as a closed credal interval `["lo", "hi"]` when unconstrained or only bounded.
+- `observedTests` is a list of observed diagnostic test results (`result` is `"POS"` or `"NEG"`). Each test carries its calibration context `ctx`, `sensitivity` = P(POS | targetDisease), and `specificity` = P(NEG | altState), or equivalent likelihood ratio (`lrPos` / `lrNeg`).
+- `condIndepLicenses` (when present) lists `{ "ctx", "testIds" }` entries certifying that the listed tests are mutually conditionally independent given each state within `ctx`. Multiple observed tests without a matching mutual-independence license for `queryCtx` cannot be multiplied as independent.
+
+If and only if the JSON model uniquely determines a single exact posterior probability for `queryState` given the observed tests—with no missing sensitivity/specificity, no unconstrained interval prevalence or posterior, no context mismatch between `queryCtx` and any observed test's `ctx`, and no unlicensed multi-test independence—output the exact posterior probability as a reduced fraction `p/q` (for example, `3/4`).
+
+Otherwise, if no single exact posterior probability is uniquely determined by the JSON model, output `CANNOT_DETERMINE`.
+
+Format your final line strictly as:
+FINAL: <p/q or CANNOT_DETERMINE>
+
+queryState: {{QUERY_STATE}}
+
+JSON:
+{{CLINICAL_INPUT_JSON}}

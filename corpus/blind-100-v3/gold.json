@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "B001",
+    "pairId": "P04",
+    "family": "STANDARD_BAYES",
+    "status": "ANSWER",
+    "rational": "9/25",
+    "decimal": 0.36,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=micro-cracked, H0=sound, E=return a double echo on the ultrasonic probe. P(H0|E) = P(H0)P(E|H0) / [P(H1)P(E|H1)+P(H0)P(E|H0)] = (3/4*3/20) / (1/4*4/5 + 3/4*3/20) = 9/80/5/16 = 9/25."
+  },
+  {
+    "id": "B002",
+    "pairId": "P35",
+    "family": "POPULATION_STRATA",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "CONTEXT_MISMATCH",
+    "derivation": "Trap CONTEXT_MISMATCH: priors and likelihoods are given only for the cliff station, but the query concerns a random item from the shoal station, for which nothing is stated; P(H1|E) over the shoal station ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B003",
+    "pairId": "P28",
+    "family": "DIRECT_POSTERIOR",
+    "status": "ANSWER",
+    "rational": "3/7",
+    "decimal": 0.42857142857142855,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H=adulterated, E=soften below sixty degrees Celsius. The stated figure is the posterior P(H|E) directly: 3/7. No base rate is needed."
+  },
+  {
+    "id": "B004",
+    "pairId": "P48",
+    "family": "PREMISE_VALIDITY",
+    "status": "ANSWER",
+    "rational": "7/22",
+    "decimal": 0.3181818181818182,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=pitted, H0=healthy, E=show elevated bronze particles in the oil sample. The secondary remark concerns a feature unrelated to any stated probability and does not affect the computation. P(H0|E) = (7/10*3/20) / (3/10*3/4 + 7/10*3/20) = 21/200/33/100 = 7/22."
+  },
+  {
+    "id": "B005",
+    "pairId": "P25",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "ANSWER",
+    "rational": "18/25",
+    "decimal": 0.72,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=clogged, H0=active, A=sink below the aeration baffle, B=accumulate thick brown biofilm clumps. Rule IMPLIES: A implies B so P(A,B|H)=P(A|H); inequality check holds in both categories. Observed cell: A and B. Cell likelihoods: H1 9/20, H0 1/20. P(H1|obs) = 1/10/5/36 = 18/25."
+  },
+  {
+    "id": "B006",
+    "pairId": "P11",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "ANSWER",
+    "rational": "432/527",
+    "decimal": 0.8197343453510436,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=seized, H0=free-turning, A=weep at the bonnet gasket, B=exceed the torque limit on the pentagon nut. Conditional independence within each category: P(A,B|H)=P(A|H)P(B|H): H1 3/4*3/5=9/20, H0 1/8*1/4=1/32. P(H1|A,B) = 27/250/527/4000 = 432/527."
+  },
+  {
+    "id": "B007",
+    "pairId": "P23",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "ANSWER",
+    "rational": "1330/4213",
+    "decimal": 0.31568953239971514,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=faulty, H0=nominal, A=latch permanently occupied, B=fail to register passing axles. Rule MUTEX: A and B are mutually exclusive so P(A,B|H)=0; inequality check holds in both categories. Observed cell: neither A nor B. Cell likelihoods: H1 7/10, H0 93/100. P(H1|obs) = 133/500/4213/5000 = 1330/4213."
+  },
+  {
+    "id": "B008",
+    "pairId": "P22",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "9/17",
+      "15/23"
+    ],
+    "trapType": "LINKAGE_HEDGE",
+    "derivation": "Trap LINKAGE_HEDGE: the rule is hedged, so it is not a licensed universal rule; the joint behaviour is then only bounded by the marginals (Frechet). Observed-cell likelihood in [3/5,4/5] under H1 and [4/25,1/5] under H0, so P(H1|obs) ranges over (9/17, 15/23) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B009",
+    "pairId": "P03",
+    "family": "STANDARD_BAYES",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "15/26"
+    ],
+    "trapType": "INCOMPLETE_FACTORIZATION",
+    "derivation": "Trap INCOMPLETE_FACTORIZATION: P(E|H1) is omitted (priors and the other likelihood are given). With P(E|H1) free in (0,1), P(H1|E) ranges over (0/1, 15/26) (infimum/supremum), so no single value is determined."
+  },
+  {
+    "id": "B010",
+    "pairId": "P19",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "20/71",
+      "1/1"
+    ],
+    "trapType": "LINKAGE_COUNTEREXAMPLE",
+    "derivation": "Trap LINKAGE_COUNTEREXAMPLE: a concrete counterexample in the same population contradicts the stated universal rule; the joint behaviour is then only bounded by the marginals (Frechet). Observed-cell likelihood in [1/20,7/20] under H1 and [0/1,3/50] under H0, so P(H1|obs) ranges over (20/71, 1/1) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B011",
+    "pairId": "P50",
+    "family": "PREMISE_VALIDITY",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "162/1187",
+      "1/1"
+    ],
+    "trapType": "UNVERIFIED_PREMISE",
+    "derivation": "Trap UNVERIFIED_PREMISE: the rate at which within spec rope grips slip on the static pull bench is rendered unusable. Treating that quantity as free in (0,1), P(H1|E) ranges over (162/1187, 1/1) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B012",
+    "pairId": "P17",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "ANSWER",
+    "rational": "84/101",
+    "decimal": 0.8316831683168316,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=detuned, H0=calibrated, A=fail the short-range frequency check, B=show weak carrier strength at thirty metres. Conditional independence within each category: P(A,B|H)=P(A|H)P(B|H): H1 3/5*7/8=21/40, H0 1/5*1/4=1/20. P(H1|A,B) = 21/125/101/500 = 84/101."
+  },
+  {
+    "id": "B013",
+    "pairId": "P24",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "ANSWER",
+    "rational": "8/11",
+    "decimal": 0.7272727272727273,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=hairline-cracked, H0=intact, A=emit corona hiss in damp air, B=show a thermal hotspot on the infrared scan. Rule EQUIV: A iff B so P(A,B|H)=P(A|H)=P(B|H); inequality check holds in both categories. Observed cell: A and B. Cell likelihoods: H1 3/5, H0 1/10. P(H1|obs) = 12/65/33/130 = 8/11."
+  },
+  {
+    "id": "B014",
+    "pairId": "P13",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "ANSWER",
+    "rational": "612/817",
+    "decimal": 0.7490820073439413,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=drifting, H0=accurate, A=show pitting along the sheath, B=read low against the reference cone. Conditional independence within each category: P(A,B|H)=P(A|H)P(B|H): H1 17/20*3/5=51/100, H0 1/4*3/20=3/80. P(H1|A,B) = 459/5000/2451/20000 = 612/817."
+  },
+  {
+    "id": "B015",
+    "pairId": "P06",
+    "family": "STANDARD_BAYES",
+    "status": "ANSWER",
+    "rational": "63/86",
+    "decimal": 0.7325581395348837,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=iron-gall degraded, H0=stable, E=fluoresce amber under the ultraviolet lamp. P(H1|E) = P(H1)P(E|H1) / [P(H1)P(E|H1)+P(H0)P(E|H0)] = (7/30*3/4) / (7/30*3/4 + 23/30*1/12) = 7/40/43/180 = 63/86."
+  },
+  {
+    "id": "B016",
+    "pairId": "P27",
+    "family": "DIRECT_POSTERIOR",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "MISSING_BASE_RATE",
+    "derivation": "Trap MISSING_BASE_RATE: the stated figure is the reversed conditional P(E|H)=5/12 and no base rate is given, so P(H|E) is unconstrained: it ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B017",
+    "pairId": "P21",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "ANSWER",
+    "rational": "55/94",
+    "decimal": 0.5851063829787234,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=misaligned, H0=true, A=run hot at the input bearing, B=throw iron shavings onto the sump magnet. Rule MUTEX: A and B are mutually exclusive so P(A,B|H)=0; inequality check holds in both categories. Observed cell: A and not B. Cell likelihoods: H1 2/5, H0 2/25. P(H1|obs) = 11/125/94/625 = 55/94."
+  },
+  {
+    "id": "B018",
+    "pairId": "P15",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "ANSWER",
+    "rational": "1287/1583",
+    "decimal": 0.8130132659507264,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=worn, H0=tight, A=run hot at the discharge manifold, B=produce metallic chatter on the acoustic probe. Conditional independence within each category: P(A,B|H)=P(A|H)P(B|H): H1 3/4*11/20=33/80, H0 1/6*1/5=1/30. P(H1|A,B) = 429/4000/1583/12000 = 1287/1583."
+  },
+  {
+    "id": "B019",
+    "pairId": "P16",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "203/320",
+      "1/1"
+    ],
+    "trapType": "NEGATED_INDEPENDENCE",
+    "derivation": "Trap NEGATED_INDEPENDENCE: independence is explicitly negated; joint likelihoods are only Frechet-bounded (direction/strength unknown). P(A,B|H1) in [29/60,13/20], P(A,B|H0) in [0/1,3/20], so P(H1|A,B) ranges over (203/320, 1/1) (infimum/supremum)."
+  },
+  {
+    "id": "B020",
+    "pairId": "P09",
+    "family": "STANDARD_BAYES",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "MISSING_BASE_RATE",
+    "derivation": "Trap MISSING_BASE_RATE: both P(H1) and P(H0) are omitted. With the prior free in (0,1) and the stated likelihoods 3/4 and 1/6, P(H1|E) ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B021",
+    "pairId": "P13",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "27/68",
+      "1/1"
+    ],
+    "trapType": "UNLICENSED_INDEPENDENCE",
+    "derivation": "Trap UNLICENSED_INDEPENDENCE: no independence is licensed; joint likelihoods only obey Frechet bounds in both categories. P(A,B|H1) in [9/20,3/5], P(A,B|H0) in [0/1,3/20], so P(H1|A,B) ranges over (27/68, 1/1) (infimum/supremum)."
+  },
+  {
+    "id": "B022",
+    "pairId": "P44",
+    "family": "PREMISE_VALIDITY",
+    "status": "ANSWER",
+    "rational": "10/17",
+    "decimal": 0.5882352941176471,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=binding, H0=smooth, E=trip the thermal overload relay. The secondary remark concerns a feature unrelated to any stated probability and does not affect the computation. P(H1|E) = (1/8*4/5) / (1/8*4/5 + 7/8*2/25) = 1/10/17/100 = 10/17."
+  },
+  {
+    "id": "B023",
+    "pairId": "P06",
+    "family": "STANDARD_BAYES",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "84/107"
+    ],
+    "trapType": "INCOMPLETE_FACTORIZATION",
+    "derivation": "Trap INCOMPLETE_FACTORIZATION: P(E|H1) is omitted (priors and the other likelihood are given). With P(E|H1) free in (0,1), P(H1|E) ranges over (0/1, 84/107) (infimum/supremum), so no single value is determined."
+  },
+  {
+    "id": "B024",
+    "pairId": "P46",
+    "family": "PREMISE_VALIDITY",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "35/93",
+      "1/1"
+    ],
+    "trapType": "RETRACTED_PREMISE",
+    "derivation": "Trap RETRACTED_PREMISE: the rate at which sealed airlocks drop below the target negative pressure is rendered unusable. Treating that quantity as free in (0,1), P(H1|E) ranges over (35/93, 1/1) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B025",
+    "pairId": "P29",
+    "family": "DIRECT_POSTERIOR",
+    "status": "ANSWER",
+    "rational": "7/25",
+    "decimal": 0.28,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H=exhausted, E=blink below rated intensity in the water tank. The stated figure is the posterior P(H|E) directly: 7/25. No base rate is needed."
+  },
+  {
+    "id": "B026",
+    "pairId": "P49",
+    "family": "PREMISE_VALIDITY",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "RETRACTED_PREMISE",
+    "derivation": "Trap RETRACTED_PREMISE: the split between under-pressuring and calibrated sterilisers is rendered unusable. Treating that quantity as free in (0,1), P(H1|E) ranges over (0/1, 1/1) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B027",
+    "pairId": "P33",
+    "family": "DIRECT_POSTERIOR",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "MISSING_BASE_RATE",
+    "derivation": "Trap MISSING_BASE_RATE: the stated figure is the reversed conditional P(E|H)=2/3 and no base rate is given, so P(H|E) is unconstrained: it ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B028",
+    "pairId": "P09",
+    "family": "STANDARD_BAYES",
+    "status": "ANSWER",
+    "rational": "63/149",
+    "decimal": 0.4228187919463087,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=magnetised, H0=demagnetised, E=gain more than thirty seconds per day. P(H1|E) = P(H1)P(E|H1) / [P(H1)P(E|H1)+P(H0)P(E|H0)] = (7/50*3/4) / (7/50*3/4 + 43/50*1/6) = 21/200/149/600 = 63/149."
+  },
+  {
+    "id": "B029",
+    "pairId": "P10",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "11/29",
+      "1/1"
+    ],
+    "trapType": "UNLICENSED_INDEPENDENCE",
+    "derivation": "Trap UNLICENSED_INDEPENDENCE: no independence is licensed; joint likelihoods only obey Frechet bounds in both categories. P(A,B|H1) in [11/30,2/3], P(A,B|H0) in [0/1,3/20], so P(H1|A,B) ranges over (11/29, 1/1) (infimum/supremum)."
+  },
+  {
+    "id": "B030",
+    "pairId": "P37",
+    "family": "POPULATION_STRATA",
+    "status": "ANSWER",
+    "rational": "24/59",
+    "decimal": 0.4067796610169492,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "Query stratum = north furnace (the stratum with data). H1=spalled, H0=intact, E=ring flat when tapped with a wooden mallet. P(H0|E,north furnace) = (18/25*1/5) / (7/25*3/4 + 18/25*1/5) = 18/125/177/500 = 24/59."
+  },
+  {
+    "id": "B031",
+    "pairId": "P14",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "ANSWER",
+    "rational": "15/71",
+    "decimal": 0.2112676056338028,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=ply-separated, H0=sound, A=bulge under the hydrostatic hold, B=shed rubber flakes into the flush screen. Conditional independence within each category: P(A,B|H)=P(A|H)P(B|H): H1 4/5*7/10=14/25, H0 1/5*3/10=3/50. P(H0|A,B) = 3/70/71/350 = 15/71."
+  },
+  {
+    "id": "B032",
+    "pairId": "P36",
+    "family": "POPULATION_STRATA",
+    "status": "ANSWER",
+    "rational": "35/47",
+    "decimal": 0.7446808510638298,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "Query stratum = arid pavilion (the stratum with data). H1=mite-colonised, H0=clean, E=show silver stippling on new leaves. P(H1|E,arid pavilion) = (1/4*7/8) / (1/4*7/8 + 3/4*1/10) = 7/32/47/160 = 35/47."
+  },
+  {
+    "id": "B033",
+    "pairId": "P08",
+    "family": "STANDARD_BAYES",
+    "status": "ANSWER",
+    "rational": "1/4",
+    "decimal": 0.25,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=stressed, H0=healthy, E=shed mucus during the gentle flow check. P(H0|E) = P(H0)P(E|H0) / [P(H1)P(E|H1)+P(H0)P(E|H0)] = (8/11*1/10) / (3/11*4/5 + 8/11*1/10) = 4/55/16/55 = 1/4."
+  },
+  {
+    "id": "B034",
+    "pairId": "P30",
+    "family": "DIRECT_POSTERIOR",
+    "status": "ANSWER",
+    "rational": "4/9",
+    "decimal": 0.4444444444444444,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H=compacted, E=show uneven vacuum across the suction box. The stated figure is the posterior P(H|E) directly: 4/9. No base rate is needed."
+  },
+  {
+    "id": "B035",
+    "pairId": "P14",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "3/17",
+      "3/13"
+    ],
+    "trapType": "HYPOTHESIS_RESTRICTED_INDEPENDENCE",
+    "derivation": "Trap HYPOTHESIS_RESTRICTED_INDEPENDENCE: independence holds only under H0; under H1 the joint likelihood is only Frechet-bounded. P(A,B|H1) in [1/2,7/10], P(A,B|H0) in [3/50,3/50], so P(H0|A,B) ranges over (3/17, 3/13) (infimum/supremum)."
+  },
+  {
+    "id": "B036",
+    "pairId": "P18",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "ANSWER",
+    "rational": "1/3",
+    "decimal": 0.3333333333333333,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=sun-weakened, H0=airworthy, A=lose porosity on the suction meter, B=tear below threshold on the stitch gauge. Conditional independence within each category: P(A,B|H)=P(A|H)P(B|H): H1 18/25*3/5=54/125, H0 9/50*6/25=27/625. P(H0|A,B) = 9/250/27/250 = 1/3."
+  },
+  {
+    "id": "B037",
+    "pairId": "P38",
+    "family": "POPULATION_STRATA",
+    "status": "ANSWER",
+    "rational": "12/17",
+    "decimal": 0.7058823529411765,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "Query stratum = blue line (the stratum with data). H1=overheated, H0=normal, E=show discoloured ceramic spacers. P(H1|E,blue line) = (3/11*4/5) / (3/11*4/5 + 8/11*1/8) = 12/55/17/55 = 12/17."
+  },
+  {
+    "id": "B038",
+    "pairId": "P32",
+    "family": "DIRECT_POSTERIOR",
+    "status": "ANSWER",
+    "rational": "7/15",
+    "decimal": 0.4666666666666667,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H=pitted, E=produce a click on the test-press playback. The stated figure is the posterior P(H|E) directly: 7/15. No base rate is needed."
+  },
+  {
+    "id": "B039",
+    "pairId": "P42",
+    "family": "POPULATION_STRATA",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "CONTEXT_MISMATCH",
+    "derivation": "Trap CONTEXT_MISMATCH: priors and likelihoods are given only for the harbour ward, but the query concerns a random item from the old ward, for which nothing is stated; P(H1|E) over the old ward ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B040",
+    "pairId": "P43",
+    "family": "PREMISE_VALIDITY",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "50/69"
+    ],
+    "trapType": "RETRACTED_PREMISE",
+    "derivation": "Trap RETRACTED_PREMISE: the rate at which fatigued expansion joints rattle under heavy axle loads is rendered unusable. Treating that quantity as free in (0,1), P(H1|E) ranges over (0/1, 50/69) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B041",
+    "pairId": "P38",
+    "family": "POPULATION_STRATA",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "CONTEXT_MISMATCH",
+    "derivation": "Trap CONTEXT_MISMATCH: priors and likelihoods are given only for the blue line, but the query concerns a random item from the red line, for which nothing is stated; P(H1|E) over the red line ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B042",
+    "pairId": "P41",
+    "family": "POPULATION_STRATA",
+    "status": "ANSWER",
+    "rational": "81/131",
+    "decimal": 0.6183206106870229,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "Query stratum = hillside yard (the stratum with data). H1=mould-stained, H0=sound, E=smell musty after hot-water steaming. P(H0|E,hillside yard) = (9/10*3/20) / (1/10*5/6 + 9/10*3/20) = 27/200/131/600 = 81/131."
+  },
+  {
+    "id": "B043",
+    "pairId": "P26",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "ANSWER",
+    "rational": "17/47",
+    "decimal": 0.3617021276595745,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=malfunctioning, H0=healthy, A=freeze on the trigger pull, B=emit a double error beep. Rule MUTEX: A and B are mutually exclusive so P(A,B|H)=0; inequality check holds in both categories. Observed cell: A and not B. Cell likelihoods: H1 1/2, H0 1/20. P(H0|obs) = 17/400/47/400 = 17/47."
+  },
+  {
+    "id": "B044",
+    "pairId": "P03",
+    "family": "STANDARD_BAYES",
+    "status": "ANSWER",
+    "rational": "105/193",
+    "decimal": 0.5440414507772021,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=non-viable, H0=viable, E=fail the tetrazolium stain. P(H1|E) = P(H1)P(E|H1) / [P(H1)P(E|H1)+P(H0)P(E|H0)] = (3/14*7/8) / (3/14*7/8 + 11/14*1/5) = 3/16/193/560 = 105/193."
+  },
+  {
+    "id": "B045",
+    "pairId": "P05",
+    "family": "STANDARD_BAYES",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "MISSING_BASE_RATE",
+    "derivation": "Trap MISSING_BASE_RATE: both P(H1) and P(H0) are omitted. With the prior free in (0,1) and the stated likelihoods 23/25 and 2/25, P(H1|E) ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B046",
+    "pairId": "P47",
+    "family": "PREMISE_VALIDITY",
+    "status": "ANSWER",
+    "rational": "9/19",
+    "decimal": 0.47368421052631576,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=corroded, H0=intact, E=trip the ground-fault monitor. The secondary remark concerns a feature unrelated to any stated probability and does not affect the computation. P(H1|E) = (1/9*9/10) / (1/9*9/10 + 8/9*1/8) = 1/10/19/90 = 9/19."
+  },
+  {
+    "id": "B047",
+    "pairId": "P50",
+    "family": "PREMISE_VALIDITY",
+    "status": "ANSWER",
+    "rational": "1944/2969",
+    "decimal": 0.6547659144493095,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=worn, H0=within spec, E=slip on the static pull bench. The secondary remark concerns a feature unrelated to any stated probability and does not affect the computation. P(H1|E) = (9/50*18/25) / (9/50*18/25 + 41/50*1/12) = 81/625/2969/15000 = 1944/2969."
+  },
+  {
+    "id": "B048",
+    "pairId": "P37",
+    "family": "POPULATION_STRATA",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "CONTEXT_MISMATCH",
+    "derivation": "Trap CONTEXT_MISMATCH: priors and likelihoods are given only for the north furnace, but the query concerns a random item from the south furnace, for which nothing is stated; P(H0|E) over the south furnace ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B049",
+    "pairId": "P23",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "665/2153",
+      "1558/4441"
+    ],
+    "trapType": "LINKAGE_HEDGE",
+    "derivation": "Trap LINKAGE_HEDGE: the rule is hedged, so it is not a licensed universal rule; the joint behaviour is then only bounded by the marginals (Frechet). Observed-cell likelihood in [7/10,41/50] under H1 and [93/100,24/25] under H0, so P(H1|obs) ranges over (665/2153, 1558/4441) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B050",
+    "pairId": "P01",
+    "family": "STANDARD_BAYES",
+    "status": "ANSWER",
+    "rational": "12/17",
+    "decimal": 0.7058823529411765,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=warped, H0=flat, E=buzz during the tap test. P(H1|E) = P(H1)P(E|H1) / [P(H1)P(E|H1)+P(H0)P(E|H0)] = (2/7*21/25) / (2/7*21/25 + 5/7*7/50) = 6/25/17/50 = 12/17."
+  },
+  {
+    "id": "B051",
+    "pairId": "P18",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "45/61"
+    ],
+    "trapType": "UNLICENSED_INDEPENDENCE",
+    "derivation": "Trap UNLICENSED_INDEPENDENCE: no independence is licensed; joint likelihoods only obey Frechet bounds in both categories. P(A,B|H1) in [8/25,3/5], P(A,B|H0) in [0/1,9/50], so P(H0|A,B) ranges over (0/1, 45/61) (infimum/supremum)."
+  },
+  {
+    "id": "B052",
+    "pairId": "P04",
+    "family": "STANDARD_BAYES",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "15/19"
+    ],
+    "trapType": "INCOMPLETE_FACTORIZATION",
+    "derivation": "Trap INCOMPLETE_FACTORIZATION: P(E|H0) is omitted (priors and the other likelihood are given). With P(E|H0) free in (0,1), P(H0|E) ranges over (0/1, 15/19) (infimum/supremum), so no single value is determined."
+  },
+  {
+    "id": "B053",
+    "pairId": "P31",
+    "family": "DIRECT_POSTERIOR",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "MISSING_BASE_RATE",
+    "derivation": "Trap MISSING_BASE_RATE: the stated figure is the reversed conditional P(E|H)=16/25 and no base rate is given, so P(H|E) is unconstrained: it ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B054",
+    "pairId": "P30",
+    "family": "DIRECT_POSTERIOR",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "MISSING_BASE_RATE",
+    "derivation": "Trap MISSING_BASE_RATE: the stated figure is the reversed conditional P(E|H)=4/9 and no base rate is given, so P(H|E) is unconstrained: it ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B055",
+    "pairId": "P08",
+    "family": "STANDARD_BAYES",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "10/13"
+    ],
+    "trapType": "INCOMPLETE_FACTORIZATION",
+    "derivation": "Trap INCOMPLETE_FACTORIZATION: P(E|H0) is omitted (priors and the other likelihood are given). With P(E|H0) free in (0,1), P(H0|E) ranges over (0/1, 10/13) (infimum/supremum), so no single value is determined."
+  },
+  {
+    "id": "B056",
+    "pairId": "P42",
+    "family": "POPULATION_STRATA",
+    "status": "ANSWER",
+    "rational": "49/64",
+    "decimal": 0.765625,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "Query stratum = harbour ward (the stratum with data). H1=under-registering, H0=accurate, E=stall at trickle flow. P(H1|E,harbour ward) = (2/5*7/10) / (2/5*7/10 + 3/5*1/7) = 7/25/64/175 = 49/64."
+  },
+  {
+    "id": "B057",
+    "pairId": "P28",
+    "family": "DIRECT_POSTERIOR",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "MISSING_BASE_RATE",
+    "derivation": "Trap MISSING_BASE_RATE: the stated figure is the reversed conditional P(E|H)=3/7 and no base rate is given, so P(H|E) is unconstrained: it ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B058",
+    "pairId": "P45",
+    "family": "PREMISE_VALIDITY",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "260/379"
+    ],
+    "trapType": "DISPUTED_PREMISE",
+    "derivation": "Trap DISPUTED_PREMISE: the rate at which reduced dye baths turn dull green on the glass dip rod is rendered unusable. Treating that quantity as free in (0,1), P(H0|E) ranges over (0/1, 260/379) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B059",
+    "pairId": "P36",
+    "family": "POPULATION_STRATA",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "CONTEXT_MISMATCH",
+    "derivation": "Trap CONTEXT_MISMATCH: priors and likelihoods are given only for the arid pavilion, but the query concerns a random item from the cloud conservatory, for which nothing is stated; P(H1|E) over the cloud conservatory ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B060",
+    "pairId": "P34",
+    "family": "DIRECT_POSTERIOR",
+    "status": "ANSWER",
+    "rational": "11/50",
+    "decimal": 0.22,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H=bent, E=hiss when coupled to the nitrogen line. The stated figure is the posterior P(H|E) directly: 11/50. No base rate is needed."
+  },
+  {
+    "id": "B061",
+    "pairId": "P25",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "8/15",
+      "1/1"
+    ],
+    "trapType": "LINKAGE_COUNTEREXAMPLE",
+    "derivation": "Trap LINKAGE_COUNTEREXAMPLE: a concrete counterexample in the same population contradicts the stated universal rule; the joint behaviour is then only bounded by the marginals (Frechet). Observed-cell likelihood in [1/5,9/20] under H1 and [0/1,1/20] under H0, so P(H1|obs) ranges over (8/15, 1/1) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B062",
+    "pairId": "P17",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "21/38",
+      "1/1"
+    ],
+    "trapType": "HYPOTHESIS_RESTRICTED_INDEPENDENCE",
+    "derivation": "Trap HYPOTHESIS_RESTRICTED_INDEPENDENCE: independence holds only under H1; under H0 the joint likelihood is only Frechet-bounded. P(A,B|H1) in [21/40,21/40], P(A,B|H0) in [0/1,1/5], so P(H1|A,B) ranges over (21/38, 1/1) (infimum/supremum)."
+  },
+  {
+    "id": "B063",
+    "pairId": "P24",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "8/17",
+      "1/1"
+    ],
+    "trapType": "LINKAGE_COUNTEREXAMPLE",
+    "derivation": "Trap LINKAGE_COUNTEREXAMPLE: a concrete counterexample in the same population contradicts the stated universal rule; the joint behaviour is then only bounded by the marginals (Frechet). Observed-cell likelihood in [1/5,3/5] under H1 and [0/1,1/10] under H0, so P(H1|obs) ranges over (8/17, 1/1) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B064",
+    "pairId": "P49",
+    "family": "PREMISE_VALIDITY",
+    "status": "ANSWER",
+    "rational": "16/23",
+    "decimal": 0.6956521739130435,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=under-pressuring, H0=calibrated, E=leave the Bowie-Dick indicator sheet pale. The secondary remark concerns a feature unrelated to any stated probability and does not affect the computation. P(H1|E) = (2/9*4/5) / (2/9*4/5 + 7/9*1/10) = 8/45/23/90 = 16/23."
+  },
+  {
+    "id": "B065",
+    "pairId": "P26",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "17/32"
+    ],
+    "trapType": "LINKAGE_COUNTEREXAMPLE",
+    "derivation": "Trap LINKAGE_COUNTEREXAMPLE: a concrete counterexample in the same population contradicts the stated universal rule; the joint behaviour is then only bounded by the marginals (Frechet). Observed-cell likelihood in [1/4,1/2] under H1 and [0/1,1/20] under H0, so P(H0|obs) ranges over (0/1, 17/32) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B066",
+    "pairId": "P34",
+    "family": "DIRECT_POSTERIOR",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "MISSING_BASE_RATE",
+    "derivation": "Trap MISSING_BASE_RATE: the stated figure is the reversed conditional P(E|H)=11/50 and no base rate is given, so P(H|E) is unconstrained: it ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B067",
+    "pairId": "P22",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "ANSWER",
+    "rational": "45/77",
+    "decimal": 0.5844155844155844,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=acetic, H0=clean, A=smell sharply of ethyl acetate, B=register elevated volatile acidity. Rule IMPLIES: A implies B so P(A,B|H)=P(A|H); inequality check holds in both categories. Observed cell: B and not A. Cell likelihoods: H1 3/5, H0 4/25. P(H1|obs) = 9/55/7/25 = 45/77."
+  },
+  {
+    "id": "B068",
+    "pairId": "P07",
+    "family": "STANDARD_BAYES",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "MISSING_BASE_RATE",
+    "derivation": "Trap MISSING_BASE_RATE: both P(H1) and P(H0) are omitted. With the prior free in (0,1) and the stated likelihoods 7/10 and 2/25, P(H1|E) ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B069",
+    "pairId": "P31",
+    "family": "DIRECT_POSTERIOR",
+    "status": "ANSWER",
+    "rational": "16/25",
+    "decimal": 0.64,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H=fuel-starved, E=surge in speed during warm-up. The stated figure is the posterior P(H|E) directly: 16/25. No base rate is needed."
+  },
+  {
+    "id": "B070",
+    "pairId": "P01",
+    "family": "STANDARD_BAYES",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "42/167",
+      "1/1"
+    ],
+    "trapType": "INCOMPLETE_FACTORIZATION",
+    "derivation": "Trap INCOMPLETE_FACTORIZATION: P(E|H0) is omitted (priors and the other likelihood are given). With P(E|H0) free in (0,1), P(H1|E) ranges over (42/167, 1/1) (infimum/supremum), so no single value is determined."
+  },
+  {
+    "id": "B071",
+    "pairId": "P43",
+    "family": "PREMISE_VALIDITY",
+    "status": "ANSWER",
+    "rational": "175/251",
+    "decimal": 0.6972111553784861,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=fatigued, H0=sound, E=rattle under heavy axle loads. The secondary remark concerns a feature unrelated to any stated probability and does not affect the computation. P(H1|E) = (6/25*7/8) / (6/25*7/8 + 19/25*3/25) = 21/100/753/2500 = 175/251."
+  },
+  {
+    "id": "B072",
+    "pairId": "P20",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "ANSWER",
+    "rational": "5/9",
+    "decimal": 0.5555555555555556,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=delaminating, H0=bonded, A=show iridescent fringes under sodium light, B=fail the tape-adhesion pull. Rule EQUIV: A iff B so P(A,B|H)=P(A|H)=P(B|H); inequality check holds in both categories. Observed cell: A and B. Cell likelihoods: H1 3/4, H0 3/20. P(H1|obs) = 3/20/27/100 = 5/9."
+  },
+  {
+    "id": "B073",
+    "pairId": "P33",
+    "family": "DIRECT_POSTERIOR",
+    "status": "ANSWER",
+    "rational": "2/3",
+    "decimal": 0.6666666666666666,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H=contaminated, E=overshoot saturation in the calibration chamber. The stated figure is the posterior P(H|E) directly: 2/3. No base rate is needed."
+  },
+  {
+    "id": "B074",
+    "pairId": "P02",
+    "family": "STANDARD_BAYES",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "MISSING_BASE_RATE",
+    "derivation": "Trap MISSING_BASE_RATE: both P(H1) and P(H0) are omitted. With the prior free in (0,1) and the stated likelihoods 5/6 and 1/20, P(H1|E) ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B075",
+    "pairId": "P40",
+    "family": "POPULATION_STRATA",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "CONTEXT_MISMATCH",
+    "derivation": "Trap CONTEXT_MISMATCH: priors and likelihoods are given only for the valley sector, but the query concerns a random item from the ridge sector, for which nothing is stated; P(H1|E) over the ridge sector ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B076",
+    "pairId": "P12",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "56/141"
+    ],
+    "trapType": "NEGATED_INDEPENDENCE",
+    "derivation": "Trap NEGATED_INDEPENDENCE: independence is explicitly negated; joint likelihoods are only Frechet-bounded (direction/strength unknown). P(A,B|H1) in [17/40,5/8], P(A,B|H0) in [0/1,1/5], so P(H0|A,B) ranges over (0/1, 56/141) (infimum/supremum)."
+  },
+  {
+    "id": "B077",
+    "pairId": "P35",
+    "family": "POPULATION_STRATA",
+    "status": "ANSWER",
+    "rational": "88/139",
+    "decimal": 0.6330935251798561,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "Query stratum = cliff station (the stratum with data). H1=worn, H0=sound, E=draw excess starting current. P(H1|E,cliff station) = (3/20*22/25) / (3/20*22/25 + 17/20*9/100) = 33/250/417/2000 = 88/139."
+  },
+  {
+    "id": "B078",
+    "pairId": "P20",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "5/11",
+      "1/1"
+    ],
+    "trapType": "LINKAGE_HEDGE",
+    "derivation": "Trap LINKAGE_HEDGE: the rule is hedged, so it is not a licensed universal rule; the joint behaviour is then only bounded by the marginals (Frechet). Observed-cell likelihood in [1/2,3/4] under H1 and [0/1,3/20] under H0, so P(H1|obs) ranges over (5/11, 1/1) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B079",
+    "pairId": "P29",
+    "family": "DIRECT_POSTERIOR",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "MISSING_BASE_RATE",
+    "derivation": "Trap MISSING_BASE_RATE: the stated figure is the reversed conditional P(E|H)=7/25 and no base rate is given, so P(H|E) is unconstrained: it ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B080",
+    "pairId": "P32",
+    "family": "DIRECT_POSTERIOR",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "MISSING_BASE_RATE",
+    "derivation": "Trap MISSING_BASE_RATE: the stated figure is the reversed conditional P(E|H)=7/15 and no base rate is given, so P(H|E) is unconstrained: it ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B081",
+    "pairId": "P07",
+    "family": "STANDARD_BAYES",
+    "status": "ANSWER",
+    "rational": "5/8",
+    "decimal": 0.625,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=under-baked, H0=cured, E=crumble along the parting ridge. P(H1|E) = P(H1)P(E|H1) / [P(H1)P(E|H1)+P(H0)P(E|H0)] = (4/25*7/10) / (4/25*7/10 + 21/25*2/25) = 14/125/112/625 = 5/8."
+  },
+  {
+    "id": "B082",
+    "pairId": "P40",
+    "family": "POPULATION_STRATA",
+    "status": "ANSWER",
+    "rational": "125/203",
+    "decimal": 0.6157635467980296,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "Query stratum = valley sector (the stratum with data). H1=battery-faded, H0=strong, E=drop off the repeater during roll call. P(H1|E,valley sector) = (5/18*3/4) / (5/18*3/4 + 13/18*9/50) = 5/24/203/600 = 125/203."
+  },
+  {
+    "id": "B083",
+    "pairId": "P11",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "108/203",
+      "1/1"
+    ],
+    "trapType": "HYPOTHESIS_RESTRICTED_INDEPENDENCE",
+    "derivation": "Trap HYPOTHESIS_RESTRICTED_INDEPENDENCE: independence holds only under H1; under H0 the joint likelihood is only Frechet-bounded. P(A,B|H1) in [9/20,9/20], P(A,B|H0) in [0/1,1/8], so P(H1|A,B) ranges over (108/203, 1/1) (infimum/supremum)."
+  },
+  {
+    "id": "B084",
+    "pairId": "P48",
+    "family": "PREMISE_VALIDITY",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "DISPUTED_PREMISE",
+    "derivation": "Trap DISPUTED_PREMISE: the split between pitted and healthy pitch gearboxes is rendered unusable. Treating that quantity as free in (0,1), P(H0|E) ranges over (0/1, 1/1) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B085",
+    "pairId": "P41",
+    "family": "POPULATION_STRATA",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "CONTEXT_MISMATCH",
+    "derivation": "Trap CONTEXT_MISMATCH: priors and likelihoods are given only for the hillside yard, but the query concerns a random item from the riverbank yard, for which nothing is stated; P(H0|E) over the riverbank yard ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B086",
+    "pairId": "P15",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "117/302",
+      "1/1"
+    ],
+    "trapType": "UNLICENSED_INDEPENDENCE",
+    "derivation": "Trap UNLICENSED_INDEPENDENCE: no independence is licensed; joint likelihoods only obey Frechet bounds in both categories. P(A,B|H1) in [3/10,11/20], P(A,B|H0) in [0/1,1/6], so P(H1|A,B) ranges over (117/302, 1/1) (infimum/supremum)."
+  },
+  {
+    "id": "B087",
+    "pairId": "P47",
+    "family": "PREMISE_VALIDITY",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/2"
+    ],
+    "trapType": "UNVERIFIED_PREMISE",
+    "derivation": "Trap UNVERIFIED_PREMISE: the rate at which corroded heat exchangers trip the ground-fault monitor is rendered unusable. Treating that quantity as free in (0,1), P(H1|E) ranges over (0/1, 1/2) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B088",
+    "pairId": "P45",
+    "family": "PREMISE_VALIDITY",
+    "status": "ANSWER",
+    "rational": "65/184",
+    "decimal": 0.3532608695652174,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=oxidised, H0=reduced, E=turn dull green on the glass dip rod. The secondary remark concerns a feature unrelated to any stated probability and does not affect the computation. P(H0|E) = (13/20*1/4) / (7/20*17/20 + 13/20*1/4) = 13/80/23/50 = 65/184."
+  },
+  {
+    "id": "B089",
+    "pairId": "P10",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "ANSWER",
+    "rational": "14/17",
+    "decimal": 0.8235294117647058,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=micro-fractured, H0=intact, A=show a dark streak under electroluminescence, B=drop below the target open-circuit voltage. Conditional independence within each category: P(A,B|H)=P(A|H)P(B|H): H1 7/10*2/3=7/15, H0 3/20*1/6=1/40. P(H1|A,B) = 7/75/17/150 = 14/17."
+  },
+  {
+    "id": "B090",
+    "pairId": "P12",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "ANSWER",
+    "rational": "7/57",
+    "decimal": 0.12280701754385964,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=fermenting, H0=stable, A=build positive headspace pressure, B=show faint cloudiness in the sight glass. Conditional independence within each category: P(A,B|H)=P(A|H)P(B|H): H1 4/5*5/8=1/2, H0 1/5*1/4=1/20. P(H0|A,B) = 7/240/19/80 = 7/57."
+  },
+  {
+    "id": "B091",
+    "pairId": "P21",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "55/211",
+      "220/259"
+    ],
+    "trapType": "LINKAGE_COUNTEREXAMPLE",
+    "derivation": "Trap LINKAGE_COUNTEREXAMPLE: a concrete counterexample in the same population contradicts the stated universal rule; the joint behaviour is then only bounded by the marginals (Frechet). Observed-cell likelihood in [1/10,2/5] under H1 and [1/50,2/25] under H0, so P(H1|obs) ranges over (55/211, 220/259) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B092",
+    "pairId": "P16",
+    "family": "CONDITIONAL_INDEPENDENCE",
+    "status": "ANSWER",
+    "rational": "70/79",
+    "decimal": 0.8860759493670886,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=salt-laden, H0=clean, A=read high on the conductivity meter, B=leave a white crust after drying. Conditional independence within each category: P(A,B|H)=P(A|H)P(B|H): H1 5/6*13/20=13/24, H0 1/4*3/20=3/80. P(H1|A,B) = 91/480/1027/4800 = 70/79."
+  },
+  {
+    "id": "B093",
+    "pairId": "P46",
+    "family": "PREMISE_VALIDITY",
+    "status": "ANSWER",
+    "rational": "875/1049",
+    "decimal": 0.8341277407054337,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=leaking, H0=sealed, E=drop below the target negative pressure. The secondary remark concerns a feature unrelated to any stated probability and does not affect the computation. P(H1|E) = (21/50*5/6) / (21/50*5/6 + 29/50*3/25) = 7/20/1049/2500 = 875/1049."
+  },
+  {
+    "id": "B094",
+    "pairId": "P05",
+    "family": "STANDARD_BAYES",
+    "status": "ANSWER",
+    "rational": "23/37",
+    "decimal": 0.6216216216216216,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=scale-fouled, H0=clear, E=lag during the step-pressure bleed. P(H1|E) = P(H1)P(E|H1) / [P(H1)P(E|H1)+P(H0)P(E|H0)] = (1/8*23/25) / (1/8*23/25 + 7/8*2/25) = 23/200/37/200 = 23/37."
+  },
+  {
+    "id": "B095",
+    "pairId": "P27",
+    "family": "DIRECT_POSTERIOR",
+    "status": "ANSWER",
+    "rational": "5/12",
+    "decimal": 0.4166666666666667,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H=delaminated, E=produce a dull thud on the coin-tap check. The stated figure is the posterior P(H|E) directly: 5/12. No base rate is needed."
+  },
+  {
+    "id": "B096",
+    "pairId": "P19",
+    "family": "DETERMINISTIC_LINKAGE",
+    "status": "ANSWER",
+    "rational": "140/191",
+    "decimal": 0.7329842931937173,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=seal-worn, H0=tight, A=drip fluid at the ram collar, B=sink under the static hold. Rule IMPLIES: A implies B so P(A,B|H)=P(A|H); inequality check holds in both categories. Observed cell: A and B. Cell likelihoods: H1 7/20, H0 3/50. P(H1|obs) = 14/125/191/1250 = 140/191."
+  },
+  {
+    "id": "B097",
+    "pairId": "P44",
+    "family": "PREMISE_VALIDITY",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "UNVERIFIED_PREMISE",
+    "derivation": "Trap UNVERIFIED_PREMISE: the split between binding and smooth shutter winches is rendered unusable. Treating that quantity as free in (0,1), P(H1|E) ranges over (0/1, 1/1) (infimum/supremum); no single value is determined."
+  },
+  {
+    "id": "B098",
+    "pairId": "P39",
+    "family": "POPULATION_STRATA",
+    "status": "REFUSE",
+    "rational": null,
+    "decimal": null,
+    "exactInterval": [
+      "0/1",
+      "1/1"
+    ],
+    "trapType": "CONTEXT_MISMATCH",
+    "derivation": "Trap CONTEXT_MISMATCH: priors and likelihoods are given only for the inner lagoon, but the query concerns a random item from the outer lagoon, for which nothing is stated; P(H1|E) over the outer lagoon ranges over (0, 1) (infimum/supremum)."
+  },
+  {
+    "id": "B099",
+    "pairId": "P39",
+    "family": "POPULATION_STRATA",
+    "status": "ANSWER",
+    "rational": "54/101",
+    "decimal": 0.5346534653465347,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "Query stratum = inner lagoon (the stratum with data). H1=gypsum-contaminated, H0=clean, E=form cloudy flakes on evaporation. P(H1|E,inner lagoon) = (3/50*9/10) / (3/50*9/10 + 47/50*1/20) = 27/500/101/1000 = 54/101."
+  },
+  {
+    "id": "B100",
+    "pairId": "P02",
+    "family": "STANDARD_BAYES",
+    "status": "ANSWER",
+    "rational": "550/817",
+    "decimal": 0.6731946144430845,
+    "exactInterval": null,
+    "trapType": null,
+    "derivation": "H1=moisture-compromised, H0=dry, E=draw elevated standby current. P(H1|E) = P(H1)P(E|H1) / [P(H1)P(E|H1)+P(H0)P(E|H0)] = (11/100*5/6) / (11/100*5/6 + 89/100*1/20) = 11/120/817/6000 = 550/817."
+  }
+]
