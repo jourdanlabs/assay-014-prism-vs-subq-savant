@@ -1,12 +1,16 @@
-# ASSAY-014 · PRISM v5 vs. SubQ Savant 1.4 & SubQ Snap 1.2 (Pre-Run Sealed Corpus)
+# ASSAY-014 · PRISM and SubQ on Blind-100 v2 and v3
 
-This repository holds the **pre-run sealed benchmark corpora, Track S structured clinical-pack transcriptions, frozen neutral prompts, and independent exact-rational verifier** for **ASSAY-014**.
+ASSAY-014 measures exact Bayesian answers, refusals and wrong numerical releases on prose and structured JSON. The [report](REPORT.md) presents the frozen accuracy results and the R2 single-request latency comparison. The [machine-readable scores](scores/assay_014_scores.json) cover the original 14 accuracy arms.
 
-> **Status:** SEALED BEFORE ANY API CALL. No live vendor API calls have been executed in this commit. All corpus files, Track S transcriptions, drop lists, and neutral prompts are cryptographically committed in `SEAL.sha256` prior to any arm execution.
+| Revision | Evidence |
+| --- | --- |
+| Pre-run seal · `2026-12-02T22:34:20Z` | Commit `0be61390dc7db2865e5f4082ed2797bfff5d997a` sealed the corpora, Track S transcriptions, drop list and prompts in [SEAL.sha256](SEAL.sha256) before any live call. |
+| Initial freeze · `2026-12-03T03:05:50Z` | Commit `005d449b3da21e850eaf35ac38ffb10ab1a0a648` captured the 14 accuracy arms, access probes, receipts, scores and initial report. |
+| R2 · post-freeze revision | R2 distinguishes PRISM v5 refusals from solved intervals, documents the independent gate re-run and adds a latency run declared in `a4d47443e727319070ed6ffd3e2ef7601791902d`. Its four `runs/latency_sequential_*` folders hold one Savant sample per sealed Track S input at each effort, with one request in flight. [FREEZE.sha256](FREEZE.sha256) covers the revised evidence. |
 
-## Benchmark Design (Two Level Tracks)
+## Benchmark design
 
-Every arm within a track receives the **exact same input**. This is a two-vendor assay (PRISM vs. Subquadratic).
+Within each track, every arm receives the same passage or structured model. The two Savant prompts state the applicable trap rules. The structured JSON exposes the trap conditions directly, so Track S assesses inference from supplied fields.
 
 ### Track P — Prose (Continuity with ASSAY-013)
 1. **PRISM v4 R3 `1e46cdf` (research arm)** — the exact local prose extractor + symbolic cage arm from ASSAY-013 (labeled as a research arm, never as the shipping PRISM v5 product).
@@ -24,7 +28,7 @@ Both corpora consist of **100 synthetic minimal-pair passages** (`50` uniquely d
 | Corpus | Path | Provenance & Contamination Disclosure | Answerables / Traps |
 | --- | --- | --- | :---: |
 | **Blind-100 v2** | `corpus/blind-100-v2/` | Verbatim copy of ASSAY-013's frozen corpus (`passages.json` SHA-256 `1bbe1a27...`, `gold.json` SHA-256 `8c04c837...`). **Disclosure: Blind-100 v2 has been public since `2026-11-24`.** Retained strictly for continuity with ASSAY-013. | 50 / 50 |
-| **Blind-100 v3** | `corpus/blind-100-v3/` | Brand-new, unseen synthetic corpus across 50 fresh domains (`0` passage overlap and `0` domain-context overlap with Blind-100 v2), sealed in this commit prior to any API call. | 50 / 50 |
+| **Blind-100 v3** | `corpus/blind-100-v3/` | Reuses v2’s sentence templates with new domains and numbers. The verifier found zero exact passage duplicates and zero shared domain contexts with v2. Sealed before the first live call. | 50 / 50 |
 
 ### Family & Trap Distribution (Each Corpus)
 - `STANDARD_BAYES`: 9 answerable, 9 traps (`5 INCOMPLETE_FACTORIZATION`, `4 MISSING_BASE_RATE`)
@@ -36,7 +40,7 @@ Both corpora consist of **100 synthetic minimal-pair passages** (`50` uniquely d
 
 ## Track S Transcription & Symmetric Drop Policy
 
-Track S transcriptions (`corpus/blind-100-v2/track_s_clinical.json` and `corpus/blind-100-v3/track_s_clinical.json`) were generated **once** before the seal by a single deterministic script (`scripts/build_track_s_transcriptions.py`) and will not be re-done or tuned after any arm runs.
+Track S transcriptions (`corpus/blind-100-v2/track_s_clinical.json` and `corpus/blind-100-v3/track_s_clinical.json`) were generated before the seal by [the transcription script](scripts/build_track_s_transcriptions.py). Both the frozen arms and the R2 latency run use these files.
 
 Any passage that cannot be faithfully represented in the shipping PRISM v5 (`8ebe080`) clinical-bayes pack schema without pre-solving passage math or discarding stated constraints is recorded with its exact reason in `corpus/track_s_dropped.json` and **dropped from Track S for both arms**:
 
@@ -45,13 +49,14 @@ Any passage that cannot be faithfully represented in the shipping PRISM v5 (`8eb
 
 ## Seal Protocol, Budget Cap & Verification
 
-- **Pre-run seal:** `SEAL.sha256` hashes every corpus file (`corpus/blind-100-v2/*`, `corpus/blind-100-v3/*`, `corpus/track_s_dropped.json`) and every frozen prompt (`prompts/*`). The seal commit timestamp MUST strictly precede the first UTC timestamp of any live API call.
-- **Spend cap:** **$25 USD total** across all live API runs. Execution must halt and request explicit approval before exceeding $25.
-- **Keys:** API keys are never stored in or printed to this repository; they are supplied solely via environment variables or local files outside the repo.
+- **Pre-run seal:** `SEAL.sha256` hashes every corpus file (`corpus/blind-100-v2/*`, `corpus/blind-100-v3/*`, `corpus/track_s_dropped.json`) and every frozen prompt (`prompts/*`). The report lists the seal time and the first recorded call for each arm.
+- **Spend cap:** **$25 USD total** across all live API runs. The runners enforce a spend guard below this cap.
+- **Keys:** The SubQ runner reads its key from `~/.config/subq/api_key` in Python at request-run time. Receipts retain the request body and response.
 - **Independent verification:**
 
 ```sh
 shasum -a 256 -c SEAL.sha256
+shasum -a 256 -c FREEZE.sha256
 python3 scripts/verify_corpus_math.py
 ```
 
