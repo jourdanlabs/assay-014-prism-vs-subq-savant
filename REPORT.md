@@ -67,7 +67,7 @@ Totals sum receipt-level charges before rounding. For Savant, the calculation su
 - **SubQ Savant 1.4 (`subq-savant-1.4`) achieved strong exact Bayesian accuracy and zero trap leaks across both tracks:** On **Blind-100 v3** Track P (prose), `subq-savant-1.4` scored **50.00/50 exact**, **50.00/50 traps refused**, and **0/100 wrong numerical releases** across all 4 samples at both `high` (`400/400` calls) and `max` (`400/400` calls), outscoring the local `prism-v4-r3@1e46cdf` research arm by 10 answerable passages (`100%` vs. `80%`) on raw prose. On Track S (structured JSON), `subq-savant-1.4` also scored **26.00/26 exact**, **23.00/23 traps refused**, and **0/49 wrong releases** across all four arms (`high`/`max`, v2/v3).
 - **Blind-100 v2 prose.** In the frozen Track P run, one `high` sample and one `max` sample on `B050` returned `27/424` against gold `135/212`. Both efforts refused all 50 traps. The forensic ledger lists the four outputs at each effort.
 - **Shipping PRISM v5 (`omnis-prism-v5-5.0.0-public`, `8ebe080`) vs. SubQ Savant 1.4 on Track S (identical 49 JSON inputs):** On each corpus, both systems answered **26/26** answerables exactly and made **0/49 wrong numerical releases** in the frozen run. Across the 23 traps, PRISM v5 recorded **19 refused + 4 solved to the vacuous interval [0, 1] (exit 0)**. Savant refused all 23 at both efforts.
-  - **Latency.** On 2026-12-03 UTC, with one request in flight (`workers=1`), SubQ Savant 1.4 over the network took **16.34×–26.16× as long** as PRISM v5 running locally on Apple Silicon, comparing medians on the same corpus. The frozen PRISM v5 medians were 174 ms on v2 and 166 ms on v3.
+  - **Latency.** On Blind-100 v3, SubQ Savant 1.4 over the network took **about 7× to 26× as long** as PRISM v5 running locally on Apple Silicon (166 ms median). Both runs had one request in flight (`workers=1`) on the same 49 inputs on 2026-12-03 UTC. Pan’s gate replay at 03:17 UTC measured **7.2×** at `high` and **8.9×** at `max`. The declared v3 run at 07:50 UTC measured **18.35×** and **26.16×**. Blind-100 v2 has only the December 3 declared run, at **16.34×** and **18.64×** against its 174 ms PRISM median.
   - **Receipts and marginal API cost.** PRISM v5 returned 98 verifiable signed receipts. It ran under a test subscription and incurred no marginal token charge. Savant sampled at fixed `temperature=1`. Its frozen Track S calls cost $0.0119–$0.0140 per 100 single samples, or $0.0478–$0.0562 at four samples per passage.
   - **Input scope.** Both Track S systems received the same 49 structured inputs. The transcription policy dropped 51 passages per corpus across `DETERMINISTIC_LINKAGE`, `DIRECT_POSTERIOR`, `PREMISE_VALIDITY` and `HYPOTHESIS_RESTRICTED_INDEPENDENCE`. Track P included all 100 prose passages per corpus.
 - **Local PRISM v4 R3 (`1e46cdf`, research arm) matched its v2 aggregate scores on Blind-100 v3:** On Blind-100 v3, local `$0` `prism-v4-r3@1e46cdf` scored **40/50 exact (`0.0000` MAE)**, **50/50 traps refused**, and **0/100 wrong numerical releases** (`100.0%` selective accuracy) — matching its `2026-11-24` ASSAY-013 Blind-100 v2 score (`40/50` exact, `50/50` traps refused, `0/100` wrong releases). On both corpora, `6` of its `10` conservative refusals on answerable passages had already computed the exact gold rational before the cage vetoed release (`46/50` pre-veto exact on both v2 and v3).
@@ -77,16 +77,20 @@ Totals sum receipt-level charges before rounding. For Savant, the calculation su
 
 ## Post-freeze sequential latency (Track S)
 
-The [declared runner](scripts/run_latency_sequential.py) sent each of the 49 sealed inputs once per corpus and effort. All 196 requests returned HTTP 200 and echoed `subq-savant-1.4`. The UTC timestamps show one request in flight throughout (`workers=1`), including transitions between arms.
+Pan’s December 2 gate replay (CST) and the December 3 declared run each sent the same 49 Blind-100 v3 inputs, once at each effort, with one request in flight. The declared run also covered v2. All 98 gate requests and all 196 declared requests returned HTTP 200 and echoed `subq-savant-1.4`. [Gate timing receipts](gate/savant_track_s_v3_sequential.jsonl) · [Declared runner](scripts/run_latency_sequential.py)
 
-Savant timing covers the network round trip through receipt of the full response. The PRISM v5 measure covers the local Apple Silicon CLI invocation, including entitlement verification and receipt signing. The ratio divides Savant’s median by the frozen PRISM median for the same corpus. Each row gives the exact quotient and its rounded multiple.
+All times below are on **2026-12-03 UTC** and identify the first and last request **starts** for each arm. Each row contains 49 network round trips. The p10 and p90 values are the 5th and 45th sorted latencies, using the gate replay’s exclusive-decile method. Each ratio divides the Savant median by the same-corpus PRISM v5 median, which includes local CLI execution, entitlement verification and receipt signing.
 
-| Corpus | Savant effort | Calls | Savant median (ms) | PRISM v5 median (ms) | Savant / PRISM v5 | Savant cost (USD) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Blind-100 v2 | [high](runs/latency_sequential_savant_1_4_high_v2/run_meta.json) | 49 | 2,844 | 174 | 474/29 ≈ 16.34× | $0.00613950 |
-| Blind-100 v2 | [max](runs/latency_sequential_savant_1_4_max_v2/run_meta.json) | 49 | 3,244 | 174 | 1622/87 ≈ 18.64× | $0.00651350 |
-| Blind-100 v3 | [high](runs/latency_sequential_savant_1_4_high_v3/run_meta.json) | 49 | 3,046 | 166 | 1523/83 ≈ 18.35× | $0.00666086 |
-| Blind-100 v3 | [max](runs/latency_sequential_savant_1_4_max_v3/run_meta.json) | 49 | 4,343 | 166 | 4343/166 ≈ 26.16× | $0.00734836 |
+| Corpus | Run | Effort | First–last request start (UTC) | Savant median (ms) | Savant p10–p90 (ms) | PRISM v5 median (ms) | Savant / PRISM v5 | Declared run cost (USD) |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Blind-100 v3 | Gate | high | 03:17:48.367223–03:19:32.128296 | 1,189 | 714–3,541 | 166 | 1189/166 ≈ 7.2× | — |
+| Blind-100 v3 | Gate | max | 03:19:34.403429–03:21:25.877684 | 1,471 | 1,011–3,381 | 166 | 1471/166 ≈ 8.9× | — |
+| Blind-100 v3 | Declared | [high](runs/latency_sequential_savant_1_4_high_v3/run_meta.json) | 07:50:23.077609–07:53:24.525758 | 3,046 | 1,291–7,399 | 166 | 1523/83 ≈ 18.35× | $0.00666086 |
+| Blind-100 v3 | Declared | [max](runs/latency_sequential_savant_1_4_max_v3/run_meta.json) | 07:53:30.073429–07:57:31.909744 | 4,343 | 1,765–11,101 | 166 | 4343/166 ≈ 26.16× | $0.00734836 |
+| Blind-100 v2 | Declared | [high](runs/latency_sequential_savant_1_4_high_v2/run_meta.json) | 07:44:03.001925–07:46:48.842803 | 2,844 | 1,099–6,575 | 174 | 474/29 ≈ 16.34× | $0.00613950 |
+| Blind-100 v2 | Declared | [max](runs/latency_sequential_savant_1_4_max_v2/run_meta.json) | 07:46:58.181065–07:50:16.029774 | 3,244 | 1,380–7,066 | 174 | 1622/87 ≈ 18.64× | $0.00651350 |
+
+The corresponding v3 arms started about 4½ hours apart. The later median was about 2.6× the earlier median at `high` and 3× at `max`. Provider load may have contributed to this variation. Neither run recorded it.
 
 ## Results by Passage Family (Blind-100 v3 · Track P: `avg exact / traps refused / avg wrong`)
 
@@ -159,7 +163,18 @@ Pan independently replayed Savant requests after the initial freeze. These obser
 - **Blind-100 v3, Track S, `B056`.** One untargeted `max` sample returned `14/19` against gold `49/64`.
 - **Untargeted calls.** Across both gate files, 177 of 178 untargeted Savant calls produced the exact gold answer or the expected refusal. The exception was `B056`.
 
-Gate evidence in Pan’s `handoffs/evidence-assay-014-gate-2026-12-02/live-rerun/` is recorded in `subq_rerun_summary.txt` and `savant_track_s_v3_sequential.txt`, with per-call records in `subq_rerun_raw.jsonl` and `savant_track_s_v3_sequential.jsonl`.
+Pan recorded the targeted and untargeted outcomes in the [SubQ replay summary](gate/subq_rerun_summary.txt) and [per-call receipts](gate/subq_rerun_raw.jsonl). The v3 single-flight replay has its own [timing and outcome summary](gate/savant_track_s_v3_sequential.txt) and [receipts](gate/savant_track_s_v3_sequential.jsonl).
+
+### PRISM v4 reproducibility
+
+The frozen PRISM v4 research arm ran **once per passage** at temperature 0 and seed 0. The original runs did not record the local runtime environment. On December 3, Pan independently replayed 20 passages at `1e46cdf` on an idle machine under the heavy-job lock. **19 of 20** outcomes matched the frozen receipts, including released rational values and refusal codes. [Replay receipts](gate/v4_rerun_raw_1203.jsonl) · [Run log](gate/v4_rerun_1203.log)
+
+- **Blind-100 v3.** All 10 of 10 outcomes matched, including every released value.
+- **Blind-100 v2.** Nine of 10 matched. On answerable passage `B042`, the November 24 import recorded a `CONFLICTING_FIGURES` refusal. The December 3 replay returned `18/25`, the gold answer. This one passage moved from refusal to a correct release, illustrating how the frozen one-run count of 40/50 can vary.
+
+In Pan’s earlier December 2 attempt on 10 v3 passages, swap usage reached 9.6 of 10 GB. Three witness calls timed out under host memory pressure and the arm refused with `ENTAILMENT_WITNESS_UNAVAILABLE`. Across the 10 calls under memory pressure and the 20 on the idle machine, **wrong numerical releases totaled 0**.
+
+Pan recorded the host environment on **2026-12-03 at 02:22 CST**, after the idle-machine replay. It had Ollama `0.40.19`, `gemma4:26b` digest `001e5dafc3c77684`, and Qwen3.8-27B digest `603ce507f0fd4997`.
 
 ## Seal Provenance, Timestamps, and Reproducibility
 

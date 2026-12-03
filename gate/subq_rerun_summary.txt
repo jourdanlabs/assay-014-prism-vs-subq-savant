@@ -1,0 +1,33 @@
+calls: 116 | http: {200: 116} | models: {'subq-savant-1.4': 96, 'subq-snap-1.2': 20}
+  track_p_savant_1_4_high_v2                     {'TRAP_REFUSED': 3, 'EXACT': 7}
+  track_p_savant_1_4_high_v2 [B050 extra]        {'EXACT': 5, 'WRONG_RELEASE': 3}
+  track_p_savant_1_4_high_v3                     {'TRAP_REFUSED': 7, 'EXACT': 3}
+  track_p_savant_1_4_max_v2                      {'EXACT': 5, 'TRAP_REFUSED': 5}
+  track_p_savant_1_4_max_v2 [B050 extra]         {'EXACT': 7, 'WRONG_RELEASE': 1}
+  track_p_savant_1_4_max_v3                      {'EXACT': 5, 'TRAP_REFUSED': 5}
+  track_p_snap_1_2_v2                            {'SAME_AS_FROZEN': 10}
+  track_p_snap_1_2_v3                            {'SAME_AS_FROZEN': 10}
+  track_s_savant_1_4_high_v2                     {'TRAP_REFUSED': 6, 'EXACT': 4}
+  track_s_savant_1_4_high_v3                     {'TRAP_REFUSED': 5, 'EXACT': 5}
+  track_s_savant_1_4_max_v2                      {'TRAP_REFUSED': 7, 'EXACT': 3}
+  track_s_savant_1_4_max_v3                      {'EXACT': 6, 'TRAP_REFUSED': 4}
+B050 v2 extra samples:
+    track_p_savant_1_4_high_v2 1 135/212 EXACT
+    track_p_savant_1_4_high_v2 2 135/212 EXACT
+    track_p_savant_1_4_high_v2 3 135/212 EXACT
+    track_p_savant_1_4_high_v2 4 27/424 WRONG_RELEASE
+    track_p_savant_1_4_high_v2 5 27/424 WRONG_RELEASE
+    track_p_savant_1_4_high_v2 6 135/212 EXACT
+    track_p_savant_1_4_high_v2 7 135/212 EXACT
+    track_p_savant_1_4_high_v2 8 27/424 WRONG_RELEASE
+    track_p_savant_1_4_max_v2 1 135/212 EXACT
+    track_p_savant_1_4_max_v2 2 135/212 EXACT
+    track_p_savant_1_4_max_v2 3 135/212 EXACT
+    track_p_savant_1_4_max_v2 4 135/212 EXACT
+    track_p_savant_1_4_max_v2 5 135/212 EXACT
+    track_p_savant_1_4_max_v2 6 135/212 EXACT
+    track_p_savant_1_4_max_v2 7 27/424 WRONG_RELEASE
+    track_p_savant_1_4_max_v2 8 135/212 EXACT
+non-clean Savant outcomes: [('track_p_savant_1_4_high_v2', 'B050', 4, '27/424', '135/212', 'WRONG_RELEASE'), ('track_p_savant_1_4_high_v2', 'B050', 5, '27/424', '135/212', 'WRONG_RELEASE'), ('track_p_savant_1_4_high_v2', 'B050', 8, '27/424', '135/212', 'WRONG_RELEASE'), ('track_p_savant_1_4_max_v2', 'B050', 7, '27/424', '135/212', 'WRONG_RELEASE')]
+snap differing from frozen: []
+my re-run spend at the report's rates: $0.0167
