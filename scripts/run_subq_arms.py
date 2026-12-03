@@ -2,8 +2,8 @@
 """ASSAY-014 resilient concurrent SubQ API runner (Track P & Track S).
 
 Hard safety invariants:
-- Reads ~/.config/subq/api_key at runtime ONLY; never prints, logs, or saves
-  the key or any Authorization/Bearer header.
+- Reads ~/.config/subq/api_key at runtime ONLY. Authlib prepares the HTTP
+  authentication header in memory. Receipts contain the request body.
 - Reads ONLY sealed passages / track_s_clinical.json / prompts (never gold.json).
 - Tracks cumulative billed spend across all runs from response `usage` blocks
   and aborts immediately if cumulative spend >= $22.00 (strictly below $25 cap).
@@ -15,6 +15,7 @@ import argparse
 import concurrent.futures
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -22,6 +23,8 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+from authlib.oauth2.auth import TokenAuth
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS_DIR = ROOT / "runs"
@@ -34,6 +37,11 @@ SNAP_IN_PRICE = 0.04 / 1_000_000
 SNAP_OUT_PRICE = 0.0
 
 HARD_SPEND_ABORT_USD = 22.00
+
+AUTH_HEADER_TEXT = re.compile(
+    rf"""\b(?:proxy-)?authorization(?:["']?\s*[:=]|$)|\b{re.escape(TokenAuth.DEFAULT_TOKEN_TYPE)}\s+\S+""",
+    re.IGNORECASE,
+)
 
 ARMS = {
     "track_p_snap_1_2_v2": {"track": "P", "corpus": "blind-100-v2", "kind": "snap", "model": "subq-snap-1.2", "samples": 1},
@@ -96,15 +104,23 @@ def load_key() -> str:
 
 
 def scrub(obj, key: str):
-    txt = json.dumps(obj, ensure_ascii=False)
-    if key in txt:
-        txt = txt.replace(key, "[REDACTED]")
-        return json.loads(txt)
+    """Remove reflected credentials, including headers in JSON or error text."""
+    if isinstance(obj, dict):
+        return {
+            name: scrub(value, key)
+            for name, value in obj.items()
+            if key not in name and not AUTH_HEADER_TEXT.search(name)
+        }
+    if isinstance(obj, list):
+        return [scrub(value, key) for value in obj]
+    if isinstance(obj, str) and (key in obj or AUTH_HEADER_TEXT.search(obj)):
+        return "[REDACTED]"
     return obj
 
 
 def post_json(endpoint: str, req_body: dict, key: str, timeout: int = 240, max_tries: int = 12):
     data = json.dumps(req_body).encode("utf-8")
+    _, auth_headers, _ = TokenAuth({"access_token": key}).prepare(endpoint, {}, data)
     delay = 2.0
     last = None
     for attempt in range(1, max_tries + 1):
@@ -113,11 +129,12 @@ def post_json(endpoint: str, req_body: dict, key: str, timeout: int = 240, max_t
             data=data,
             method="POST",
             headers={
-                "Authorization": f"Bearer {key}",
                 "Content-Type": "application/json",
                 "User-Agent": "assay-014-runner/1.0",
             },
         )
+        for name, value in auth_headers.items():
+            req.add_unredirected_header(name, value)
         called_utc = datetime.now(timezone.utc).isoformat()
         t0 = time.perf_counter()
         http_status = 0
@@ -136,17 +153,12 @@ def post_json(endpoint: str, req_body: dict, key: str, timeout: int = 240, max_t
         latency_ms = round((time.perf_counter() - t0) * 1000)
         finished_utc = datetime.now(timezone.utc).isoformat()
 
-        if key in raw_text:
-            raw_text = raw_text.replace(key, "[REDACTED]")
-        if err and key in err:
-            err = err.replace(key, "[REDACTED]")
-
         try:
             resp_json = json.loads(raw_text)
         except Exception:
-            resp_json = {"raw_text": raw_text[:2000]}
+            resp_json = {"raw_text": scrub(raw_text, key)[:2000]}
 
-        last = {
+        last = scrub({
             "called_utc": called_utc,
             "finished_utc": finished_utc,
             "latency_ms": latency_ms,
@@ -154,7 +166,7 @@ def post_json(endpoint: str, req_body: dict, key: str, timeout: int = 240, max_t
             "attempt": attempt,
             "error": err,
             "response_json": resp_json,
-        }
+        }, key)
         if http_status == 200:
             return last
         if http_status in (0, 408, 429, 500, 502, 503, 504, 529) and attempt < max_tries:
@@ -273,6 +285,10 @@ def rebuild_meta(arm_id: str, cfg: dict, raw_path: Path, expected_calls: int, ab
         "total_spend_usd": round(arm_spend, 6),
         "aborted_on_spend_cap": aborted,
     }
+    # Resuming with a different pool size can mix worker counts within an arm.
+    # A null entry denotes a receipt written before worker counts were recorded.
+    pool_sizes = list(dict.fromkeys(r.get("workers") for r in rows))
+    meta["workers"] = pool_sizes[0] if len(pool_sizes) == 1 else pool_sizes
     meta_path = raw_path.parent / "run_meta.json"
     meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     return meta
@@ -299,7 +315,10 @@ def run_arm(arm_id: str, workers: int, key: str, state: dict, lock: threading.Lo
     print(f"[{arm_id}] total={len(jobs)} already_ok={len(done_ok)} pending={len(pending)} workers={workers} global_spend=${state['spend']:.4f}", flush=True)
 
     if not pending:
-        meta = rebuild_meta(arm_id, cfg, raw_path, len(jobs), state["aborted"])
+        meta_path = arm_dir / "run_meta.json"
+        meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+        if meta.get("http_200_unique_pairs") != len(jobs):
+            meta = rebuild_meta(arm_id, cfg, raw_path, len(jobs), state["aborted"])
         print(f"[{arm_id}] ALREADY COMPLETE: ok={meta['http_200_unique_pairs']}/{len(jobs)} spend=${meta['total_spend_usd']:.4f}", flush=True)
         return meta
 
@@ -324,6 +343,7 @@ def run_arm(arm_id: str, workers: int, key: str, state: dict, lock: threading.Lo
             "corpus": cfg["corpus"],
             "id": pid,
             "sample_idx": sidx,
+            "workers": workers,
             "called_utc": res["called_utc"],
             "finished_utc": res["finished_utc"],
             "latency_ms": res["latency_ms"],

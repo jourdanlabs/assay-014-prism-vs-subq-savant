@@ -127,6 +127,7 @@ const meta = {
   returned_models: [`prism-v4-r3@1e46cdf (${V4_EXTRACTOR_MODEL} + ${V4_WITNESS_MODEL})`],
   reasoning_effort: null,
   samples_per_passage: 1,
+  workers: 1,
   first_call_utc: allRecs[0]?.called_utc ?? null,
   last_call_utc: allRecs[allRecs.length - 1]?.finished_utc ?? null,
   expected_calls: passages.length,

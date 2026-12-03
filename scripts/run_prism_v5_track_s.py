@@ -14,6 +14,8 @@ Strict zero-bypass, zero-leak protocol:
 - Immediately cancels the Stripe TEST subscription in `finally` and asserts
   0 active Stripe TEST subscriptions remain.
 - Destroys temp HOME and ephemeral private key on exit.
+
+HTTP token authentication uses Authlib.
 """
 import hashlib
 import json
@@ -27,6 +29,8 @@ import time
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+from authlib.oauth2.auth import TokenAuth
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS_DIR = ROOT / "runs"
@@ -77,11 +81,12 @@ def signup_disposable(email: str, password: str):
 def poll_entitlement_active(session_token: str, timeout_s: int = 45):
     deadline = time.time() + timeout_s
     last = None
+    endpoint = f"{BILLING_URL}/api/entitlement"
+    _, auth_headers, _ = TokenAuth({"access_token": session_token}).prepare(endpoint, {}, None)
     while time.time() < deadline:
-        req = urllib.request.Request(
-            f"{BILLING_URL}/api/entitlement",
-            headers={"Authorization": f"Bearer {session_token}"},
-        )
+        req = urllib.request.Request(endpoint)
+        for name, value in auth_headers.items():
+            req.add_unredirected_header(name, value)
         with urllib.request.urlopen(req, timeout=20) as r:
             last = json.loads(r.read().decode("utf-8"))
         if last.get("planStatus") == "active" or last.get("entitled") is True:
@@ -248,6 +253,7 @@ def main():
                 "tarball_sha256": actual_sha,
                 "reasoning_effort": None,
                 "samples_per_passage": 1,
+                "workers": 1,
                 "first_call_utc": records[0]["called_utc"],
                 "last_call_utc": records[-1]["finished_utc"],
                 "expected_calls": len(ts_rows),

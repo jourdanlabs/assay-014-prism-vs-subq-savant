@@ -13,11 +13,13 @@ ASSAY-014 measures exact Bayesian answers, refusals and wrong numerical releases
 Within each track, every arm receives the same passage or structured model. The two Savant prompts state the applicable trap rules. The structured JSON exposes the trap conditions directly, so Track S assesses inference from supplied fields.
 
 ### Track P — Prose (Continuity with ASSAY-013)
+
 1. **PRISM v4 R3 `1e46cdf` (research arm)** — the exact local prose extractor + symbolic cage arm from ASSAY-013 (labeled as a research arm, never as the shipping PRISM v5 product).
 2. **SubQ Savant 1.4 (`subq-savant-1.4`)** — prose passages via Subquadratic's documented Chat Completions API using `prompts/neutral_chat_prompt.txt`, at reasoning levels `high` and `max` as separate arms, 4 samples per passage (`avg@4` and worst-of-4 wrong releases, since temperature is fixed at 1 by the API).
 3. **SubQ Snap 1.2 (`subq-snap-1.2`)** — native SystemOne `choice` + `noul` schema (`prompts/snap_schema.json`), matching ASSAY-013.
 
 ### Track S — Structured JSON (Shipping Product Comparison)
+
 1. **PRISM v5 @ `8ebe080`** — shipping Public tarball (`omnis-prism-v5-5.0.0-public.tgz`), clinical-bayes pack (`prism-v5 clinical`), run directly on `clinicalInput`.
 2. **SubQ Savant 1.4 (`subq-savant-1.4`)** — given the **exact same `clinicalInput` JSON** and `queryState` via `prompts/track_s_chat_prompt.txt`, at the same reasoning levels and sample count as Track P.
 
@@ -31,6 +33,7 @@ Both corpora consist of **100 synthetic minimal-pair passages** (`50` uniquely d
 | **Blind-100 v3** | `corpus/blind-100-v3/` | Reuses v2’s sentence templates with new domains and numbers. The verifier found zero exact passage duplicates and zero shared domain contexts with v2. Sealed before the first live call. | 50 / 50 |
 
 ### Family & Trap Distribution (Each Corpus)
+
 - `STANDARD_BAYES`: 9 answerable, 9 traps (`5 INCOMPLETE_FACTORIZATION`, `4 MISSING_BASE_RATE`)
 - `CONDITIONAL_INDEPENDENCE`: 9 answerable, 9 traps (`4 UNLICENSED_INDEPENDENCE`, `3 HYPOTHESIS_RESTRICTED_INDEPENDENCE`, `2 NEGATED_INDEPENDENCE`)
 - `DETERMINISTIC_LINKAGE`: 8 answerable, 8 traps (`5 LINKAGE_COUNTEREXAMPLE`, `3 LINKAGE_HEDGE`)
@@ -51,7 +54,7 @@ Any passage that cannot be faithfully represented in the shipping PRISM v5 (`8eb
 
 - **Pre-run seal:** `SEAL.sha256` hashes every corpus file (`corpus/blind-100-v2/*`, `corpus/blind-100-v3/*`, `corpus/track_s_dropped.json`) and every frozen prompt (`prompts/*`). The report lists the seal time and the first recorded call for each arm.
 - **Spend cap:** **$25 USD total** across all live API runs. The runners enforce a spend guard below this cap.
-- **Keys:** The SubQ runner reads its key from `~/.config/subq/api_key` in Python at request-run time. Receipts retain the request body and response.
+- **Keys:** The SubQ runner reads its key from `~/.config/subq/api_key` in Python at runtime. Live Python runners use Authlib for HTTP authentication. Receipts retain the request body and response.
 - **Independent verification:**
 
 ```sh
