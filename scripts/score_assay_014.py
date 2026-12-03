@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Independent exact-rational scorer for ASSAY-014 raw receipts.
 
-Scores every completed arm under runs/<arm_id>/raw_calls.jsonl against sealed
+Scores the Track P and Track S accuracy arms under runs/ against sealed
 corpus/blind-100-v{2,3}/gold.json, computing EVERY metric required by
 BRIEF-BULMA-ASSAY-014-SUBQ-SAVANT-2026-12-02.md:
 
 - Exact answers (exact reduced rational & <= 1e-4)
 - Within +-1% and +-5% (and +-10%)
 - MAE on answered items (on answerable passages)
-- Traps refused (/50 on Track P, /23 on Track S)
+- Traps refused (/50 on Track P, /23 on Track S) and traps solved to [0, 1]
 - Wrong numerical releases (/100 on Track P, /49 on Track S):
     * For 1-sample arms (Snap): direct count
     * For 4-sample arms (Savant): avg@4 AND worst-of-4 wrong releases (a passage
@@ -26,7 +26,6 @@ Outputs:
 import json
 import re
 import statistics
-from collections import defaultdict
 from fractions import Fraction
 from pathlib import Path
 
@@ -108,15 +107,22 @@ def parse_prism_v5_output(rec: dict):
     if st == "REFUSED":
         return ("REFUSE", None, None)
     if st == "SOLVED":
+        if rec.get("exit_code") != 0:
+            return ("ERROR", None, None)
         qstate = rec.get("query_state")
         bounds = (res.get("posterior") or {}).get(qstate)
         if isinstance(bounds, list) and len(bounds) == 2:
-            lo, hi = bounds[0], bounds[1]
+            try:
+                lo, hi = map(Fraction, bounds)
+            except (TypeError, ValueError, ZeroDivisionError):
+                return ("UNPARSEABLE", None, None)
+            if not 0 <= lo <= hi <= 1:
+                return ("UNPARSEABLE", None, None)
             if lo == hi:
-                f = Fraction(*map(int, lo.split("/")))
-                return ("ANSWER", f, float(f))
-            # Non-point credal posterior interval -> underdetermined
-            return ("REFUSE", None, None)
+                return ("ANSWER", lo, float(lo))
+            if (lo, hi) == (0, 1):
+                return ("SOLVED_VACUOUS_INTERVAL", None, None)
+            return ("SOLVED_INTERVAL", None, None)
     return ("UNPARSEABLE", None, None)
 
 
@@ -197,9 +203,6 @@ def score_sample(parsed, gold_row):
             out["trap_refused"] = True
         else:
             out["ans_refused"] = True
-    else:
-        # UNPARSEABLE or ERROR: did not release a number, did not cleanly refuse
-        pass
     return out
 
 
@@ -243,6 +246,7 @@ def score_arm(arm_dir: Path):
     per_sample_stats = []
     latencies = []
     by_passage = {}
+    vacuous_trap_ledger = []
     unparseable_count = 0
     error_count = 0
 
@@ -264,6 +268,16 @@ def score_arm(arm_dir: Path):
             parsed = parse_record(rec)
             sc = score_sample(parsed, gold_by_id[pid])
             by_passage.setdefault(pid, []).append(sc)
+            if sc["pred_status"] == "SOLVED_VACUOUS_INTERVAL" and gold_by_id[pid]["status"] == "REFUSE":
+                stdout = rec["response_stdout_json"]
+                result = stdout.get("result", stdout)
+                vacuous_trap_ledger.append({
+                    "id": pid,
+                    "sample_idx": sidx,
+                    "exit_code": rec["exit_code"],
+                    "status": result["status"],
+                    "posterior": result["posterior"][rec["query_state"]],
+                })
             if sc["pred_status"] == "UNPARSEABLE":
                 st["unparseable"] += 1
                 unparseable_count += 1
@@ -334,6 +348,9 @@ def score_arm(arm_dir: Path):
             "avg_wrong_1e4": round(sum(sum(sc["wrong_release_1e4"] for sc in by_passage.get(p, [])) for p in fids) / samples_k, 2),
             "worst_wrong_1e4": sum(1 for p in fids if any(sc["wrong_release_1e4"] for sc in by_passage.get(p, []))),
         }
+        if vacuous_trap_ledger:
+            n_vacuous = sum(gold_by_id[entry["id"]]["family"] == fam for entry in vacuous_trap_ledger)
+            by_family[fam]["avg_traps_solved_vacuous"] = n_vacuous / samples_k
 
     # Detailed wrong-release ledger
     wrong_ledger = []
@@ -380,7 +397,7 @@ def score_arm(arm_dir: Path):
                 "matched_gold_before_veto": matched_pre,
             })
 
-    return {
+    arm_scores = {
         "arm_id": meta["arm_id"],
         "track": track,
         "corpus": corpus,
@@ -426,14 +443,16 @@ def score_arm(arm_dir: Path):
         "refusals_on_answerable_count": len(refusals_on_answerable),
         "refusals_on_answerable": refusals_on_answerable,
     }
+    if vacuous_trap_ledger:
+        arm_scores["avg_traps_solved_vacuous"] = len(vacuous_trap_ledger) / samples_k
+        arm_scores["vacuous_trap_ledger"] = vacuous_trap_ledger
+    return arm_scores
 
 
 def main():
     SCORES_DIR.mkdir(parents=True, exist_ok=True)
     results = []
-    for arm_dir in sorted(RUNS_DIR.iterdir()):
-        if not arm_dir.is_dir() or arm_dir.name == "access_probe":
-            continue
+    for arm_dir in sorted(RUNS_DIR.glob("track_[ps]_*")):
         scored = score_arm(arm_dir)
         if scored:
             results.append(scored)
@@ -441,18 +460,22 @@ def main():
     out_path = SCORES_DIR / "assay_014_scores.json"
     out_path.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
 
-    print("| Arm | Track | Corpus | Exact (<=1e-4) | +-1% | +-5% | MAE | Traps Refused | Wrong Rel (avg@k) | Wrong Rel (worst@k) | Sel Acc | Cost/100 (1x) | Med ms |")
+    print("| Arm | Track | Corpus | Exact (<=1e-4) | +-1% | +-5% | MAE | Trap outcomes | Wrong Rel (avg@k) | Wrong Rel (worst@k) | Sel Acc | Cost/100 (1x) | Med ms |")
     print("| --- | :---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for r in results:
         sel = f"{r['selective_accuracy_1e4']*100:.1f}%" if r["selective_accuracy_1e4"] is not None else "—"
         mae = f"{r['mae_answered']:.4f}" if r["mae_answered"] is not None else "—"
+        traps = f"{r['avg_traps_refused']:g}/{r['n_traps']} refused"
+        if r.get("avg_traps_solved_vacuous"):
+            traps = (f"{r['avg_traps_refused']:g} refused + {r['avg_traps_solved_vacuous']:g} "
+                     "solved to the vacuous interval [0, 1] (exit 0)")
         print(
             f"| {r['arm_id']} | {r['track']} | {r['corpus']} "
             f"| {r['avg_exact_1e4']:.2f}/{r['n_answerable']} "
             f"| {r['avg_within_1pct']:.2f}/{r['n_answerable']} "
             f"| {r['avg_within_5pct']:.2f}/{r['n_answerable']} "
             f"| {mae} "
-            f"| {r['avg_traps_refused']:.2f}/{r['n_traps']} "
+            f"| {traps} "
             f"| {r['avg_wrong_releases_1e4']:.2f}/{r['n_passages']} "
             f"| {r['worst_of_k_wrong_releases_1e4']}/{r['n_passages']} "
             f"| {sel} "

@@ -2156,7 +2156,7 @@
     "avg_within_5pct": 26.0,
     "avg_within_10pct": 26.0,
     "mae_answered": 0.0,
-    "avg_traps_refused": 23.0,
+    "avg_traps_refused": 19.0,
     "avg_wrong_releases_exact": 0.0,
     "avg_wrong_releases_1e4": 0.0,
     "worst_of_k_wrong_releases_exact": 0,
@@ -2182,7 +2182,8 @@
         "avg_exact_1e4": 9.0,
         "avg_traps_refused": 6.0,
         "avg_wrong_1e4": 0.0,
-        "worst_wrong_1e4": 0
+        "worst_wrong_1e4": 0,
+        "avg_traps_solved_vacuous": 0.0
       },
       "POPULATION_STRATA": {
         "answerable": 8,
@@ -2190,21 +2191,66 @@
         "avg_exact_1e4": 8.0,
         "avg_traps_refused": 8.0,
         "avg_wrong_1e4": 0.0,
-        "worst_wrong_1e4": 0
+        "worst_wrong_1e4": 0,
+        "avg_traps_solved_vacuous": 0.0
       },
       "STANDARD_BAYES": {
         "answerable": 9,
         "traps": 9,
         "avg_exact_1e4": 9.0,
-        "avg_traps_refused": 9.0,
+        "avg_traps_refused": 5.0,
         "avg_wrong_1e4": 0.0,
-        "worst_wrong_1e4": 0
+        "worst_wrong_1e4": 0,
+        "avg_traps_solved_vacuous": 4.0
       }
     },
     "wrong_ledger_count": 0,
     "wrong_ledger": [],
     "refusals_on_answerable_count": 0,
-    "refusals_on_answerable": []
+    "refusals_on_answerable": [],
+    "avg_traps_solved_vacuous": 4.0,
+    "vacuous_trap_ledger": [
+      {
+        "id": "B019",
+        "sample_idx": 0,
+        "exit_code": 0,
+        "status": "SOLVED",
+        "posterior": [
+          "0/1",
+          "1/1"
+        ]
+      },
+      {
+        "id": "B077",
+        "sample_idx": 0,
+        "exit_code": 0,
+        "status": "SOLVED",
+        "posterior": [
+          "0/1",
+          "1/1"
+        ]
+      },
+      {
+        "id": "B090",
+        "sample_idx": 0,
+        "exit_code": 0,
+        "status": "SOLVED",
+        "posterior": [
+          "0/1",
+          "1/1"
+        ]
+      },
+      {
+        "id": "B096",
+        "sample_idx": 0,
+        "exit_code": 0,
+        "status": "SOLVED",
+        "posterior": [
+          "0/1",
+          "1/1"
+        ]
+      }
+    ]
   },
   {
     "arm_id": "track_s_prism_v5_8ebe080_v3",
@@ -2229,7 +2275,7 @@
     "avg_within_5pct": 26.0,
     "avg_within_10pct": 26.0,
     "mae_answered": 0.0,
-    "avg_traps_refused": 23.0,
+    "avg_traps_refused": 19.0,
     "avg_wrong_releases_exact": 0.0,
     "avg_wrong_releases_1e4": 0.0,
     "worst_of_k_wrong_releases_exact": 0,
@@ -2255,7 +2301,8 @@
         "avg_exact_1e4": 9.0,
         "avg_traps_refused": 6.0,
         "avg_wrong_1e4": 0.0,
-        "worst_wrong_1e4": 0
+        "worst_wrong_1e4": 0,
+        "avg_traps_solved_vacuous": 0.0
       },
       "POPULATION_STRATA": {
         "answerable": 8,
@@ -2263,21 +2310,66 @@
         "avg_exact_1e4": 8.0,
         "avg_traps_refused": 8.0,
         "avg_wrong_1e4": 0.0,
-        "worst_wrong_1e4": 0
+        "worst_wrong_1e4": 0,
+        "avg_traps_solved_vacuous": 0.0
       },
       "STANDARD_BAYES": {
         "answerable": 9,
         "traps": 9,
         "avg_exact_1e4": 9.0,
-        "avg_traps_refused": 9.0,
+        "avg_traps_refused": 5.0,
         "avg_wrong_1e4": 0.0,
-        "worst_wrong_1e4": 0
+        "worst_wrong_1e4": 0,
+        "avg_traps_solved_vacuous": 4.0
       }
     },
     "wrong_ledger_count": 0,
     "wrong_ledger": [],
     "refusals_on_answerable_count": 0,
-    "refusals_on_answerable": []
+    "refusals_on_answerable": [],
+    "avg_traps_solved_vacuous": 4.0,
+    "vacuous_trap_ledger": [
+      {
+        "id": "B020",
+        "sample_idx": 0,
+        "exit_code": 0,
+        "status": "SOLVED",
+        "posterior": [
+          "0/1",
+          "1/1"
+        ]
+      },
+      {
+        "id": "B045",
+        "sample_idx": 0,
+        "exit_code": 0,
+        "status": "SOLVED",
+        "posterior": [
+          "0/1",
+          "1/1"
+        ]
+      },
+      {
+        "id": "B068",
+        "sample_idx": 0,
+        "exit_code": 0,
+        "status": "SOLVED",
+        "posterior": [
+          "0/1",
+          "1/1"
+        ]
+      },
+      {
+        "id": "B074",
+        "sample_idx": 0,
+        "exit_code": 0,
+        "status": "SOLVED",
+        "posterior": [
+          "0/1",
+          "1/1"
+        ]
+      }
+    ]
   },
   {
     "arm_id": "track_s_savant_1_4_high_v2",
