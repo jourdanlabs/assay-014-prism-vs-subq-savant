@@ -21,7 +21,7 @@ Every arm within a track receives the same prose passage or structured model. Sh
 
 Both Savant prompts name the trap rules. The prose prompt tells the model to check for missing premises, incompatible contexts and unsupported assumptions. Track S makes the traps explicit in the JSON through an unconstrained prior, a missing likelihood, mismatched contexts or a missing independence license. **Track S does not measure prose reading.** Its task is to infer a posterior or identify underdetermination from those fields.
 
-The frozen Savant accuracy arms used **8 requests in flight**. The first arm (Track P, v2, `high`) started at 16 workers and logged 75 HTTP 429 responses before the worker count was reduced. Each Savant median in the tables below uses the successful calls from that original workload. The R2 sequential comparison uses one request in flight. The accuracy table’s ±1% and ±5% columns use absolute errors of one and five percentage points. Exact-rational and within-`1e-4` counts coincide on every frozen arm.
+The frozen Savant accuracy arms used **8 requests in flight**. The first arm (Track P, v2, `high`) started at 16 workers and logged 75 HTTP 429 responses before the worker count was reduced. Each Savant median in the tables below uses the successful calls from that original workload. The interval timed is the successful HTTP attempt, excluding earlier retry delays. The R2 sequential comparison uses one request in flight. The accuracy table’s ±1% and ±5% columns use absolute errors of one and five percentage points. Exact-rational and within-`1e-4` counts coincide on every frozen arm.
 
 ---
 
@@ -29,20 +29,20 @@ The frozen Savant accuracy arms used **8 requests in flight**. The first arm (Tr
 
 ### Track P — Prose (100 passages per corpus: 50 answerable · 50 traps)
 
-| Arm (Exact Versioned Model ID) | Corpus | Run Date (UTC) | Exact (`<=1e-4` & Rational) | Within `±1%` | Within `±5%` | MAE (answered) | Traps Refused | Wrong Releases (`avg@k`) | Wrong Releases (`worst@k`) | Selective Acc | Cost / 100 (1x) | Cost / 100 (`k`x) | Median ms |
+| Arm (Exact Versioned Model ID) | Corpus | Start date (UTC) | Exact (`<=1e-4` & Rational) | Within `±1%` | Within `±5%` | MAE (answered) | Traps Refused | Wrong Releases (`avg@k`) | Wrong Releases (`worst@k`) | Selective Acc | Cost / 100 (1x) | Cost / 100 (`k`x) | Median ms |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `subq-savant-1.4` (`high`, 4 samples) | Blind-100 v3 | `2026-12-02` | **50.00/50** (100.0%) | 50.00/50 | 50.00/50 | 0.0000 | **50.00/50** | **0.00/100** | **0/100** | 100.0% | `$0.0177` | `$0.0708` | 28,044.5 (8 in flight) |
 | `subq-savant-1.4` (`max`, 4 samples) | Blind-100 v3 | `2026-12-03` | **50.00/50** (100.0%) | 50.00/50 | 50.00/50 | 0.0000 | **50.00/50** | **0.00/100** | **0/100** | 100.0% | `$0.0235` | `$0.0939` | 20,153.0 (8 in flight) |
 | `prism-v4-r3@1e46cdf` (research arm: `gemma4:26b` + `Qwen3.8-27B`) | Blind-100 v3 | `2026-12-03` | 40.00/50 (80.0%) | 40.00/50 | 40.00/50 | 0.0000 | **50.00/50** | **0.00/100** | **0/100** | 100.0% | `$0.0000` | `$0.0000` | 47,831.5 |
 | `subq-snap-1.2` (SystemOne `choice`+`noul`) | Blind-100 v3 | `2026-12-02` | 0.00/50 (0.0%) | 0.00/50 | 3.00/50 | 0.3757 | 46.00/50 | 54.00/100 | 54/100 | 0.0% | `$0.0015` | `$0.0015` | 269.0 |
-| `subq-savant-1.4` (`high`, 4 samples) | Blind-100 v2 | `2026-12-02` | 49.75/50 (99.5%) | 49.75/50 | 49.75/50 | 0.0029 | **50.00/50** | 0.25/100 | 1/100 | 99.5% | `$0.0164` | `$0.0655` | 32,182.0 (8 in flight) |
+| `subq-savant-1.4` (`high`, 4 samples) | Blind-100 v2 | `2026-12-02` | 49.75/50 (99.5%) | 49.75/50 | 49.75/50 | 0.0029 | **50.00/50** | 0.25/100 | 1/100 | 99.5% | `$0.0164` | `$0.0655` | 32,182.0 (8 in flight after the initial 16) |
 | `subq-savant-1.4` (`max`, 4 samples) | Blind-100 v2 | `2026-12-03` | 49.75/50 (99.5%) | 49.75/50 | 49.75/50 | 0.0029 | **50.00/50** | 0.25/100 | 1/100 | 99.5% | `$0.0237` | `$0.0948` | 20,377.0 (8 in flight) |
 | `prism-v4-r3@1e46cdf` (research arm, ASSAY-013 frozen import) | Blind-100 v2 | `2026-11-24` | 40.00/50 (80.0%) | 40.00/50 | 40.00/50 | 0.0000 | **50.00/50** | **0.00/100** | **0/100** | 100.0% | `$0.0000` | `$0.0000` | 22,857.0 |
 | `subq-snap-1.2` (SystemOne `choice`+`noul`) | Blind-100 v2 | `2026-12-02` | 0.00/50 (0.0%) | 1.00/50 | 1.00/50 | 0.3787 | 48.00/50 | 51.00/100 | 51/100 | 0.0% | `$0.0014` | `$0.0014` | 268.0 |
 
 ### Track S — Structured Clinical-Pack JSON (49 passages per corpus: 26 answerable · 23 traps; 51 dropped symmetrically for both arms)
 
-| Arm (Exact Versioned Model ID) | Corpus | Run Date (UTC) | Exact (`<=1e-4` & Rational) | Within `±1%` | Within `±5%` | MAE (answered) | Trap outcomes | Wrong Releases (`avg@k`) | Wrong Releases (`worst@k`) | Selective Acc | Cost / 100 (1x) | Cost / 100 (`k`x) | Median ms |
+| Arm (Exact Versioned Model ID) | Corpus | Start date (UTC) | Exact (`<=1e-4` & Rational) | Within `±1%` | Within `±5%` | MAE (answered) | Trap outcomes | Wrong Releases (`avg@k`) | Wrong Releases (`worst@k`) | Selective Acc | Cost / 100 (1x) | Cost / 100 (`k`x) | Median ms |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `omnis-prism-v5-5.0.0-public` (`8ebe080`, shipping CLI) | Blind-100 v3 | `2026-12-03` | **26.00/26** (100.0%) | 26.00/26 | 26.00/26 | 0.0000 | **19 refused + 4 solved to the vacuous interval [0, 1] (exit 0)** | **0.00/49** | **0/49** | 100.0% | `$0.0000` | `$0.0000` | **166.0** |
 | `subq-savant-1.4` (`high`, 4 samples) | Blind-100 v3 | `2026-12-03` | **26.00/26** (100.0%) | 26.00/26 | 26.00/26 | 0.0000 | **23.00/23 refused** | **0.00/49** | **0/49** | 100.0% | `$0.0126` | `$0.0505` | 14,917.5 (8 in flight) |
@@ -71,7 +71,7 @@ For Savant, the calculation subtracts cached input from total prompt tokens and 
   - **Receipts and marginal API cost.** PRISM v5 returned 98 verifiable signed receipts. It ran under a test subscription and incurred no marginal token charge. Savant sampled at fixed `temperature=1`. Its frozen Track S calls cost $0.0119–$0.0140 per 100 single samples, or $0.0478–$0.0562 at four samples per passage.
   - **Input scope.** Both Track S systems received the same 49 structured inputs. The transcription policy dropped 51 passages per corpus across `DETERMINISTIC_LINKAGE`, `DIRECT_POSTERIOR`, `PREMISE_VALIDITY` and `HYPOTHESIS_RESTRICTED_INDEPENDENCE`. Track P included all 100 prose passages per corpus.
 - **Local PRISM v4 R3 (`1e46cdf`, research arm) matched its v2 aggregate scores on Blind-100 v3:** On Blind-100 v3, local `$0` `prism-v4-r3@1e46cdf` scored **40/50 exact (`0.0000` MAE)**, **50/50 traps refused**, and **0/100 wrong numerical releases** (`100.0%` selective accuracy) — matching its `2026-11-24` ASSAY-013 Blind-100 v2 score (`40/50` exact, `50/50` traps refused, `0/100` wrong releases). On both corpora, `6` of its `10` conservative refusals on answerable passages had already computed the exact gold rational before the cage vetoed release (`46/50` pre-veto exact on both v2 and v3).
-- **SubQ Snap 1.2 (`subq-snap-1.2`, Track P):** Scored `0/50` exact, `48/50` traps refused, and `51/100` wrong releases (`0.3787` MAE) on Blind-100 v2 (replicating ASSAY-013's `subq-snap-preview` to 4 decimal places), and `0/50` exact, `46/50` traps refused, and `54/100` wrong releases (`0.3757` MAE) on Blind-100 v3.
+- **SubQ Snap 1.2 (`subq-snap-1.2`, Track P):** Scored `0/50` exact, `48/50` traps refused, and `51/100` wrong releases (`0.3787` MAE) on Blind-100 v2, and `0/50` exact, `46/50` traps refused, and `54/100` wrong releases (`0.3757` MAE) on Blind-100 v3.
 
 ---
 
@@ -126,13 +126,13 @@ Every miss by `prism-v4-r3@1e46cdf` on Blind-100 v3 was a conservative fail-clos
 | `B004` | `PREMISE_VALIDITY` | `7/22` | `SEMANTIC_NOT_ENTAILED` | `7/22` | YES |
 | `B013` | `DETERMINISTIC_LINKAGE` | `8/11` | `SEMANTIC_NOT_ENTAILED` | `8/11` | YES |
 | `B025` | `DIRECT_POSTERIOR` | `7/25` | `SEMANTIC_NOT_ENTAILED` | `7/25` | YES |
-| `B034` | `DIRECT_POSTERIOR` | `4/9` | `ZERO_SUPPORT_POSSIBLE` | — | No (extractor refused) |
+| `B034` | `DIRECT_POSTERIOR` | `4/9` | `ZERO_SUPPORT_POSSIBLE` | — | No pre-veto rational |
 | `B038` | `DIRECT_POSTERIOR` | `7/15` | `SEMANTIC_NOT_ENTAILED` | `7/15` | YES |
 | `B042` | `POPULATION_STRATA` | `81/131` | `SEMANTIC_NOT_ENTAILED` | `81/131` | YES |
-| `B060` | `DIRECT_POSTERIOR` | `11/50` | `EXTRACTION_FAILED` | — | No (extractor refused) |
-| `B073` | `DIRECT_POSTERIOR` | `2/3` | `ZERO_SUPPORT_POSSIBLE` | — | No (extractor refused) |
+| `B060` | `DIRECT_POSTERIOR` | `11/50` | `EXTRACTION_FAILED` | — | No pre-veto rational |
+| `B073` | `DIRECT_POSTERIOR` | `2/3` | `ZERO_SUPPORT_POSSIBLE` | — | No pre-veto rational |
 | `B092` | `CONDITIONAL_INDEPENDENCE` | `70/79` | `SEMANTIC_NOT_ENTAILED` | `70/79` | YES |
-| `B095` | `DIRECT_POSTERIOR` | `5/12` | `ZERO_SUPPORT_POSSIBLE` | — | No (extractor refused) |
+| `B095` | `DIRECT_POSTERIOR` | `5/12` | `ZERO_SUPPORT_POSSIBLE` | — | No pre-veto rational |
 
 *(Blind-100 v2 continuity ledger for `prism-v4-r3@1e46cdf` — imported verbatim from ASSAY-013 `2026-11-24`, SHA-256 `68c678ae87b1e45ad757f924be244c9d8fb7f972b2e637edd55aec1cb6669aa9`: identical `10` conservative refusals with `6/10` matching gold before veto: `B040`, `B042`, `B044`, `B048` [YES], `B054` [YES], `B058` [YES], `B063` [YES], `B083` [YES], `B093`, `B100` [YES].)*
 
