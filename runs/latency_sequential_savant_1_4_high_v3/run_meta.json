@@ -1,0 +1,21 @@
+{
+  "arm_id": "latency_sequential_savant_1_4_high_v3",
+  "track": "S",
+  "corpus": "blind-100-v3",
+  "post_freeze": true,
+  "workers": 1,
+  "concurrency": 1,
+  "samples_per_passage": 1,
+  "requested_model": "subq-savant-1.4",
+  "returned_models": [
+    "subq-savant-1.4"
+  ],
+  "reasoning_effort": "high",
+  "endpoint": "https://api.subq.ai/v1/chat/completions",
+  "first_call_utc": "2026-12-03T07:50:23.077609+00:00",
+  "last_call_utc": "2026-12-03T07:53:30.071311+00:00",
+  "call_count": 49,
+  "error_count": 0,
+  "median_latency_ms": 3046,
+  "total_spend_usd": 0.00666086
+}

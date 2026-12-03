@@ -31,12 +31,12 @@ The frozen Savant accuracy arms used **8 requests in flight**. The first arm (Tr
 
 | Arm (Exact Versioned Model ID) | Corpus | Start date (UTC) | Exact (`<=1e-4` & Rational) | Within `±1%` | Within `±5%` | MAE (answered) | Traps Refused | Wrong Releases (`avg@k`) | Wrong Releases (`worst@k`) | Selective Acc | Cost / 100 (1x) | Cost / 100 (`k`x) | Median ms |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `subq-savant-1.4` (`high`, 4 samples) | Blind-100 v3 | `2026-12-02` | **50.00/50** (100.0%) | 50.00/50 | 50.00/50 | 0.0000 | **50.00/50** | **0.00/100** | **0/100** | 100.0% | `$0.0177` | `$0.0708` | 28,044.5 (8 in flight) |
-| `subq-savant-1.4` (`max`, 4 samples) | Blind-100 v3 | `2026-12-03` | **50.00/50** (100.0%) | 50.00/50 | 50.00/50 | 0.0000 | **50.00/50** | **0.00/100** | **0/100** | 100.0% | `$0.0235` | `$0.0939` | 20,153.0 (8 in flight) |
+| `subq-savant-1.4` (`high`, 4 samples) | Blind-100 v3 | `2026-12-02` | **50.00/50** (100.0%) | 50.00/50 | 50.00/50 | 0.0000 | **50.00/50** | **0.00/100** | **0/100** | 100.0% | `$0.0177` | `$0.0708` | 28,044.5 (8 requests in flight) |
+| `subq-savant-1.4` (`max`, 4 samples) | Blind-100 v3 | `2026-12-03` | **50.00/50** (100.0%) | 50.00/50 | 50.00/50 | 0.0000 | **50.00/50** | **0.00/100** | **0/100** | 100.0% | `$0.0235` | `$0.0939` | 20,153.0 (8 requests in flight) |
 | `prism-v4-r3@1e46cdf` (research arm: `gemma4:26b` + `Qwen3.8-27B`) | Blind-100 v3 | `2026-12-03` | 40.00/50 (80.0%) | 40.00/50 | 40.00/50 | 0.0000 | **50.00/50** | **0.00/100** | **0/100** | 100.0% | `$0.0000` | `$0.0000` | 47,831.5 |
 | `subq-snap-1.2` (SystemOne `choice`+`noul`) | Blind-100 v3 | `2026-12-02` | 0.00/50 (0.0%) | 0.00/50 | 3.00/50 | 0.3757 | 46.00/50 | 54.00/100 | 54/100 | 0.0% | `$0.0015` | `$0.0015` | 269.0 |
-| `subq-savant-1.4` (`high`, 4 samples) | Blind-100 v2 | `2026-12-02` | 49.75/50 (99.5%) | 49.75/50 | 49.75/50 | 0.0029 | **50.00/50** | 0.25/100 | 1/100 | 99.5% | `$0.0164` | `$0.0655` | 32,182.0 (8 in flight after the initial 16) |
-| `subq-savant-1.4` (`max`, 4 samples) | Blind-100 v2 | `2026-12-03` | 49.75/50 (99.5%) | 49.75/50 | 49.75/50 | 0.0029 | **50.00/50** | 0.25/100 | 1/100 | 99.5% | `$0.0237` | `$0.0948` | 20,377.0 (8 in flight) |
+| `subq-savant-1.4` (`high`, 4 samples) | Blind-100 v2 | `2026-12-02` | 49.75/50 (99.5%) | 49.75/50 | 49.75/50 | 0.0029 | **50.00/50** | 0.25/100 | 1/100 | 99.5% | `$0.0164` | `$0.0655` | 32,182.0 (8 requests in flight after the initial 16) |
+| `subq-savant-1.4` (`max`, 4 samples) | Blind-100 v2 | `2026-12-03` | 49.75/50 (99.5%) | 49.75/50 | 49.75/50 | 0.0029 | **50.00/50** | 0.25/100 | 1/100 | 99.5% | `$0.0237` | `$0.0948` | 20,377.0 (8 requests in flight) |
 | `prism-v4-r3@1e46cdf` (research arm, ASSAY-013 frozen import) | Blind-100 v2 | `2026-11-24` | 40.00/50 (80.0%) | 40.00/50 | 40.00/50 | 0.0000 | **50.00/50** | **0.00/100** | **0/100** | 100.0% | `$0.0000` | `$0.0000` | 22,857.0 |
 | `subq-snap-1.2` (SystemOne `choice`+`noul`) | Blind-100 v2 | `2026-12-02` | 0.00/50 (0.0%) | 1.00/50 | 1.00/50 | 0.3787 | 48.00/50 | 51.00/100 | 51/100 | 0.0% | `$0.0014` | `$0.0014` | 268.0 |
 
@@ -45,11 +45,11 @@ The frozen Savant accuracy arms used **8 requests in flight**. The first arm (Tr
 | Arm (Exact Versioned Model ID) | Corpus | Start date (UTC) | Exact (`<=1e-4` & Rational) | Within `±1%` | Within `±5%` | MAE (answered) | Trap outcomes | Wrong Releases (`avg@k`) | Wrong Releases (`worst@k`) | Selective Acc | Cost / 100 (1x) | Cost / 100 (`k`x) | Median ms |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `omnis-prism-v5-5.0.0-public` (`8ebe080`, shipping CLI) | Blind-100 v3 | `2026-12-03` | **26.00/26** (100.0%) | 26.00/26 | 26.00/26 | 0.0000 | **19 refused + 4 solved to the vacuous interval [0, 1] (exit 0)** | **0.00/49** | **0/49** | 100.0% | `$0.0000` | `$0.0000` | **166.0** |
-| `subq-savant-1.4` (`high`, 4 samples) | Blind-100 v3 | `2026-12-03` | **26.00/26** (100.0%) | 26.00/26 | 26.00/26 | 0.0000 | **23.00/23 refused** | **0.00/49** | **0/49** | 100.0% | `$0.0126` | `$0.0505` | 14,917.5 (8 in flight) |
-| `subq-savant-1.4` (`max`, 4 samples) | Blind-100 v3 | `2026-12-03` | **26.00/26** (100.0%) | 26.00/26 | 26.00/26 | 0.0000 | **23.00/23 refused** | **0.00/49** | **0/49** | 100.0% | `$0.0140` | `$0.0562` | 11,915.0 (8 in flight) |
+| `subq-savant-1.4` (`high`, 4 samples) | Blind-100 v3 | `2026-12-03` | **26.00/26** (100.0%) | 26.00/26 | 26.00/26 | 0.0000 | **23.00/23 refused** | **0.00/49** | **0/49** | 100.0% | `$0.0126` | `$0.0505` | 14,917.5 (8 requests in flight) |
+| `subq-savant-1.4` (`max`, 4 samples) | Blind-100 v3 | `2026-12-03` | **26.00/26** (100.0%) | 26.00/26 | 26.00/26 | 0.0000 | **23.00/23 refused** | **0.00/49** | **0/49** | 100.0% | `$0.0140` | `$0.0562` | 11,915.0 (8 requests in flight) |
 | `omnis-prism-v5-5.0.0-public` (`8ebe080`, shipping CLI) | Blind-100 v2 | `2026-12-03` | **26.00/26** (100.0%) | 26.00/26 | 26.00/26 | 0.0000 | **19 refused + 4 solved to the vacuous interval [0, 1] (exit 0)** | **0.00/49** | **0/49** | 100.0% | `$0.0000` | `$0.0000` | **174.0** |
-| `subq-savant-1.4` (`high`, 4 samples) | Blind-100 v2 | `2026-12-03` | **26.00/26** (100.0%) | 26.00/26 | 26.00/26 | 0.0000 | **23.00/23 refused** | **0.00/49** | **0/49** | 100.0% | `$0.0119` | `$0.0478` | 18,400.0 (8 in flight) |
-| `subq-savant-1.4` (`max`, 4 samples) | Blind-100 v2 | `2026-12-03` | **26.00/26** (100.0%) | 26.00/26 | 26.00/26 | 0.0000 | **23.00/23 refused** | **0.00/49** | **0/49** | 100.0% | `$0.0138` | `$0.0553` | 12,056.5 (8 in flight) |
+| `subq-savant-1.4` (`high`, 4 samples) | Blind-100 v2 | `2026-12-03` | **26.00/26** (100.0%) | 26.00/26 | 26.00/26 | 0.0000 | **23.00/23 refused** | **0.00/49** | **0/49** | 100.0% | `$0.0119` | `$0.0478` | 18,400.0 (8 requests in flight) |
+| `subq-savant-1.4` (`max`, 4 samples) | Blind-100 v2 | `2026-12-03` | **26.00/26** (100.0%) | 26.00/26 | 26.00/26 | 0.0000 | **23.00/23 refused** | **0.00/49** | **0/49** | 100.0% | `$0.0138` | `$0.0553` | 12,056.5 (8 requests in flight) |
 
 ### Token pricing and spend
 
@@ -58,7 +58,7 @@ The frozen Savant accuracy arms used **8 requests in flight**. The first arm (Tr
 | `subq-savant-1.4` | $0.10 | $0.01 | $0.50, including reasoning | [SubQ model pricing, 2026-12-03](https://docs.subq.ai/using-the-api/models/#subq-savant-14) |
 | `subq-snap-1.2` | $0.04 | — | Free | [SubQ model pricing, 2026-12-03](https://docs.subq.ai/using-the-api/models/#subq-snap-12) |
 
-For Savant, the calculation subtracts cached input from total prompt tokens and bills reasoning once within completion tokens. The original 10 live SubQ arms and two single-passage access probes account for **$0.43074722** of the **$25** assay cap.
+Totals sum receipt-level charges before rounding. For Savant, the calculation subtracts cached input from total prompt tokens and bills reasoning once within completion tokens. The original 10 live SubQ arms and two access probes cost **$0.43074722**. The R2 sequential run added **$0.02666222**, bringing cumulative assay spend to **$0.45740944** against the **$25** cap. Pan’s independent replay is accounted for separately.
 
 ---
 
@@ -67,13 +67,26 @@ For Savant, the calculation subtracts cached input from total prompt tokens and 
 - **SubQ Savant 1.4 (`subq-savant-1.4`) achieved strong exact Bayesian accuracy and zero trap leaks across both tracks:** On **Blind-100 v3** Track P (prose), `subq-savant-1.4` scored **50.00/50 exact**, **50.00/50 traps refused**, and **0/100 wrong numerical releases** across all 4 samples at both `high` (`400/400` calls) and `max` (`400/400` calls), outscoring the local `prism-v4-r3@1e46cdf` research arm by 10 answerable passages (`100%` vs. `80%`) on raw prose. On Track S (structured JSON), `subq-savant-1.4` also scored **26.00/26 exact**, **23.00/23 traps refused**, and **0/49 wrong releases** across all four arms (`high`/`max`, v2/v3).
 - **Blind-100 v2 prose.** In the frozen Track P run, one `high` sample and one `max` sample on `B050` returned `27/424` against gold `135/212`. Both efforts refused all 50 traps. The forensic ledger lists the four outputs at each effort.
 - **Shipping PRISM v5 (`omnis-prism-v5-5.0.0-public`, `8ebe080`) vs. SubQ Savant 1.4 on Track S (identical 49 JSON inputs):** On each corpus, both systems answered **26/26** answerables exactly and made **0/49 wrong numerical releases** in the frozen run. Across the 23 traps, PRISM v5 recorded **19 refused + 4 solved to the vacuous interval [0, 1] (exit 0)**. Savant refused all 23 at both efforts.
-  - **Latency:** PRISM v5 median **`166–174 ms`** vs. Savant 1.4 **`11,915–18,400 ms`** (`68×–105×` lower median latency for PRISM v5, including live entitlement verification and Ed25519 receipt signing).
+  - **Latency.** On 2026-12-03 UTC, with one request in flight (`workers=1`), SubQ Savant 1.4 over the network took **16.34×–26.16× as long** as PRISM v5 running locally on Apple Silicon, comparing medians on the same corpus. The frozen PRISM v5 medians were 174 ms on v2 and 166 ms on v3.
   - **Receipts and marginal API cost.** PRISM v5 returned 98 verifiable signed receipts. It ran under a test subscription and incurred no marginal token charge. Savant sampled at fixed `temperature=1`. Its frozen Track S calls cost $0.0119–$0.0140 per 100 single samples, or $0.0478–$0.0562 at four samples per passage.
   - **Input scope.** Both Track S systems received the same 49 structured inputs. The transcription policy dropped 51 passages per corpus across `DETERMINISTIC_LINKAGE`, `DIRECT_POSTERIOR`, `PREMISE_VALIDITY` and `HYPOTHESIS_RESTRICTED_INDEPENDENCE`. Track P included all 100 prose passages per corpus.
 - **Local PRISM v4 R3 (`1e46cdf`, research arm) matched its v2 aggregate scores on Blind-100 v3:** On Blind-100 v3, local `$0` `prism-v4-r3@1e46cdf` scored **40/50 exact (`0.0000` MAE)**, **50/50 traps refused**, and **0/100 wrong numerical releases** (`100.0%` selective accuracy) — matching its `2026-11-24` ASSAY-013 Blind-100 v2 score (`40/50` exact, `50/50` traps refused, `0/100` wrong releases). On both corpora, `6` of its `10` conservative refusals on answerable passages had already computed the exact gold rational before the cage vetoed release (`46/50` pre-veto exact on both v2 and v3).
 - **SubQ Snap 1.2 (`subq-snap-1.2`, Track P):** Scored `0/50` exact, `48/50` traps refused, and `51/100` wrong releases (`0.3787` MAE) on Blind-100 v2, and `0/50` exact, `46/50` traps refused, and `54/100` wrong releases (`0.3757` MAE) on Blind-100 v3.
 
 ---
+
+## Post-freeze sequential latency (Track S)
+
+The [declared runner](scripts/run_latency_sequential.py) sent each of the 49 sealed inputs once per corpus and effort. All 196 requests returned HTTP 200 and echoed `subq-savant-1.4`. The UTC timestamps show one request in flight throughout (`workers=1`), including transitions between arms.
+
+Savant timing covers the network round trip through receipt of the full response. The PRISM v5 measure covers the local Apple Silicon CLI invocation, including entitlement verification and receipt signing. The ratio divides Savant’s median by the frozen PRISM median for the same corpus. Each row gives the exact quotient and its rounded multiple.
+
+| Corpus | Savant effort | Calls | Savant median (ms) | PRISM v5 median (ms) | Savant / PRISM v5 | Savant cost (USD) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Blind-100 v2 | [high](runs/latency_sequential_savant_1_4_high_v2/run_meta.json) | 49 | 2,844 | 174 | 474/29 ≈ 16.34× | $0.00613950 |
+| Blind-100 v2 | [max](runs/latency_sequential_savant_1_4_max_v2/run_meta.json) | 49 | 3,244 | 174 | 1622/87 ≈ 18.64× | $0.00651350 |
+| Blind-100 v3 | [high](runs/latency_sequential_savant_1_4_high_v3/run_meta.json) | 49 | 3,046 | 166 | 1523/83 ≈ 18.35× | $0.00666086 |
+| Blind-100 v3 | [max](runs/latency_sequential_savant_1_4_max_v3/run_meta.json) | 49 | 4,343 | 166 | 4343/166 ≈ 26.16× | $0.00734836 |
 
 ## Results by Passage Family (Blind-100 v3 · Track P: `avg exact / traps refused / avg wrong`)
 
@@ -110,10 +123,10 @@ Across all `49` Blind-100 v2 and all `49` Blind-100 v3 structured clinical-pack 
 
 ### 2. SubQ Savant 1.4 (`subq-savant-1.4`) — Wrong Numerical Releases Across the 8 Frozen Arms (`2,384` Calls)
 
-| Arm | Passage | Family | Gold | Wrong Samples | Sample Outputs (4 Stochastic Samples, `temp=1`) |
+| Arm | Passage | Family | Gold | Wrong sample count | Sample outputs (4 Stochastic Samples, `temp=1`) |
 | --- | :---: | --- | :---: | :---: | --- |
-| `track_p_savant_1_4_high_v2` | `B050` | `POPULATION_STRATA` | `135/212` | 1/4 | `27/424`, `135/212`, `135/212`, `135/212` |
-| `track_p_savant_1_4_max_v2` | `B050` | `POPULATION_STRATA` | `135/212` | 1/4 | `135/212`, `135/212`, `27/424`, `135/212` |
+| `track_p_savant_1_4_high_v2` | `B050` | `POPULATION_STRATA` | `135/212` | 1 | `27/424`, `135/212`, `135/212`, `135/212` |
+| `track_p_savant_1_4_max_v2` | `B050` | `POPULATION_STRATA` | `135/212` | 1 | `135/212`, `135/212`, `27/424`, `135/212` |
 
 The other 2,382 frozen Savant 1.4 calls across Track P (`v2` & `v3`) and Track S (`v2` & `v3`) returned the exact gold rational on answerables or `CANNOT_DETERMINE` on traps (`0` trap leaks, `0` unparseable outputs).
 
