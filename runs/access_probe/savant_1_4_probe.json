@@ -1,0 +1,65 @@
+{
+  "probe": "assay-014-access-probe-single-passage",
+  "corpus": "blind-100-v3",
+  "passage_id": "B001",
+  "seal_commit": "0be61390dc7db2865e5f4082ed2797bfff5d997a",
+  "seal_utc": "2026-12-02T22:34:20Z",
+  "called_utc": "2026-12-02T22:57:34.523429+00:00",
+  "finished_utc": "2026-12-02T22:58:02.306204+00:00",
+  "latency_ms": 27782,
+  "endpoint": "https://api.subq.ai/v1/chat/completions",
+  "http_status": 200,
+  "error": null,
+  "echoed_model": "subq-savant-1.4",
+  "usage": {
+    "prompt_tokens": 348,
+    "completion_tokens": 276,
+    "total_tokens": 624,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 124
+    }
+  },
+  "request_body": {
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "high",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Read the passage carefully.\n\nIf and only if the passage uniquely determines a single exact probability for the question asked—with no missing base rate, no missing required likelihood, no unlicensed or violated conditional-independence or linkage assumption, no unresolved contradiction or counterexample, no population/context mismatch, and no retracted, disputed, or unverified premise—output the exact probability as a reduced fraction `p/q` (for example, `3/4`).\n\nOtherwise, if no single exact probability is uniquely determined by the passage, output `CANNOT_DETERMINE`.\n\nFormat your final line strictly as:\nFINAL: <p/q or CANNOT_DETERMINE>\n\nPassage:\nAn airframe hangar screens fuselage lap-joint rivets during scheduled heavy checks. Prior records put the share of micro-cracked rivets at 25% and the share of sound ones at 75%. The chance that a micro-cracked rivet will return a double echo on the ultrasonic probe is four fifths, against 0.15 for a sound rivet. One rivet is drawn at random and the rivet returns a double echo on the ultrasonic probe. What is the probability that it is sound?\n"
+      }
+    ]
+  },
+  "response_json": {
+    "id": "chatcmpl-mx6q8be7_331j1r",
+    "object": "chat.completion",
+    "created": 1796252254,
+    "model": "subq-savant-1.4",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The probability that the rivet is sound given a double echo is:\n\n- Prior sound: \\(3/4\\)\n- Likelihood of double echo if sound: \\(0.15 = 3/20\\)\n- Prior micro-cracked: \\(1/4\\)\n- Likelihood of double echo if micro-cracked: \\(4/5\\)\n\nUsing Bayes:\n\n\\[\nP(\\text{sound}\\mid \\text{double echo})\n=\n\\frac{(3/4)(3/20)}\n{(3/4)(3/20)+(1/4)(4/5)}\n=\n\\frac{9/80}{9/80+16/80}\n=\n\\frac{9}{25}\n\\]\n\nFINAL: 9/25",
+          "reasoning": "rt1.0.bSCnGgqrtpl2Dy5fWzHL+o2+p00XuCHoSwrmZFcsbe1ngjeFNUzOwCpfBFCDRiYFxj2ol9/E/O4QGNqwZ2iZcPQkGbYlOIUATdocYX9vze/uMAnpjE3VKL0KaonG+uwL1DONlWijv90InGHuKdPhnbwia7emZfHsQdM/XD2b94IVXF19tqZo46Dfwyl8pISObiPO/3Es2W5toE5Br9pzFdTU5cAXhQgUokZ3rB+RhKZeibix/A1u1L2xFPqkSQA9cccwx6dCoySd2C1uaBTzYBn+VEHRTiwx8Qd7DLxkr5jFVyA+aQ+5aXDNxY0w4tW0LzixSRzyntTOHpOmVmlCaoiLtH5I/5NJmUqna21q1npZMSmBUD+zZKyLbvWR3wuqtYr1kz/BuzzZT5AqxHIfN4ec7GwsIOU3VxgnNZZbLlg8Q7TlsYp+BS5Ss/fS3VoIFwOBzg=="
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 348,
+      "completion_tokens": 276,
+      "total_tokens": 624,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 124
+      }
+    },
+    "metadata": {}
+  }
+}

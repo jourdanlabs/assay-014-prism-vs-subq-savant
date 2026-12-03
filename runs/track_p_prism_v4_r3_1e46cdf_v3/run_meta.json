@@ -1,0 +1,24 @@
+{
+  "arm_id": "track_p_prism_v4_r3_1e46cdf_v3",
+  "track": "P",
+  "corpus": "blind-100-v3",
+  "requested_model": "prism-v4-r3@1e46cdf (research arm: local gemma4:26b + Qwen3.8-27B)",
+  "returned_models": [
+    "prism-v4-r3@1e46cdf (gemma4:26b + hf.co/unsloth/Qwen3.8-27B-GGUF:Q4_K_M)"
+  ],
+  "reasoning_effort": null,
+  "samples_per_passage": 1,
+  "first_call_utc": "2026-12-03T01:41:43.914Z",
+  "last_call_utc": "2026-12-03T03:03:13.520Z",
+  "expected_calls": 100,
+  "completed_unique_pairs": 100,
+  "http_200_unique_pairs": 100,
+  "error_count": 0,
+  "errors": [],
+  "median_latency_ms": 47831.5,
+  "total_spend_usd": 0,
+  "total_prompt_tokens": 0,
+  "total_cached_tokens": 0,
+  "total_completion_tokens": 0,
+  "total_reasoning_tokens": 0
+}

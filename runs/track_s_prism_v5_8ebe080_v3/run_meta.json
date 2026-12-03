@@ -1,0 +1,23 @@
+{
+  "arm_id": "track_s_prism_v5_8ebe080_v3",
+  "track": "S",
+  "corpus": "blind-100-v3",
+  "requested_model": "prism-v5@8ebe080 (public)",
+  "returned_models": [
+    "omnis-prism-v5-5.0.0-public"
+  ],
+  "tarball_sha256": "6a92ce0a330a00fb8b50ab4e5b5776c71a8d52fa0b1f953aceba44478aeb4aae",
+  "reasoning_effort": null,
+  "samples_per_passage": 1,
+  "first_call_utc": "2026-12-03T00:12:38.473714+00:00",
+  "last_call_utc": "2026-12-03T00:12:50.615101+00:00",
+  "expected_calls": 49,
+  "completed_unique_pairs": 49,
+  "http_200_unique_pairs": 49,
+  "signed_receipts_verified": 49,
+  "median_latency_ms": 166,
+  "total_spend_usd": 0.0,
+  "error_count": 0,
+  "errors": [],
+  "billing_mode": "stripe_test_entitlement_cancelled_post_run"
+}

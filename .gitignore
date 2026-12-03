@@ -4,4 +4,5 @@ __pycache__/
 .env
 .env.*
 *.pem
+!**/receipt_pub.pem
 *.key

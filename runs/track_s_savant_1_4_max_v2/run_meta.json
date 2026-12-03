@@ -1,0 +1,26 @@
+{
+  "arm_id": "track_s_savant_1_4_max_v2",
+  "track": "S",
+  "corpus": "blind-100-v2",
+  "requested_model": "subq-savant-1.4",
+  "reasoning_effort": "max",
+  "samples_per_passage": 4,
+  "returned_models": [
+    "subq-savant-1.4"
+  ],
+  "endpoint": "https://api.subq.ai/v1/chat/completions",
+  "first_call_utc": "2026-12-03T01:25:21.742987+00:00",
+  "last_call_utc": "2026-12-03T01:30:59.386124+00:00",
+  "expected_calls": 196,
+  "total_logged_calls": 196,
+  "completed_unique_pairs": 196,
+  "http_200_unique_pairs": 196,
+  "error_count": 0,
+  "errors": [],
+  "total_prompt_tokens": 129140,
+  "total_cached_tokens": 104576,
+  "total_completion_tokens": 47204,
+  "total_reasoning_tokens": 44225,
+  "total_spend_usd": 0.027104,
+  "aborted_on_spend_cap": false
+}

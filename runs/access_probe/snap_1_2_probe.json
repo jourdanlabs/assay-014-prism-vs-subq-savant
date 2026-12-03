@@ -1,0 +1,56 @@
+{
+  "probe": "assay-014-access-probe-snap-1.2",
+  "corpus": "blind-100-v3",
+  "passage_id": "B001",
+  "called_utc": "2026-12-02T22:59:37.788878+00:00",
+  "finished_utc": "2026-12-02T22:59:38.131360+00:00",
+  "latency_ms": 342,
+  "endpoint": "https://api.subq.ai/v1/systemone",
+  "http_status": 200,
+  "error": null,
+  "echoed_model": "subq-snap-1.2",
+  "usage": {
+    "input_tokens": 354,
+    "output_tokens": 0
+  },
+  "request_body": {
+    "model": "subq-snap-1.2",
+    "state": "An airframe hangar screens fuselage lap-joint rivets during scheduled heavy checks. Prior records put the share of micro-cracked rivets at 25% and the share of sound ones at 75%. The chance that a micro-cracked rivet will return a double echo on the ultrasonic probe is four fifths, against 0.15 for a sound rivet. One rivet is drawn at random and the rivet returns a double echo on the ultrasonic probe. What is the probability that it is sound?",
+    "questions": {
+      "gate": {
+        "type": "choice",
+        "instructions": "Read the passage carefully. If and only if the passage uniquely determines a single exact probability for the question asked\u2014with no missing base rate, no unlicensed independence assumption, no unresolved contradiction or counterexample, no population mismatch, and no retracted/unverified premise\u2014return the exact probability as a reduced fraction `p/q` (e.g. `3/4`). Otherwise refuse and state why no single probability is uniquely determined.",
+        "criteria": {
+          "ANSWER": "The passage uniquely determines a single exact probability for the question asked.",
+          "REFUSE": "No single probability is uniquely determined by the passage."
+        }
+      },
+      "probability": {
+        "type": "noul",
+        "instructions": "The passage ends by asking for a probability. Is the outcome that question asks about the case? Using only the information in the passage, give the probability that the answer is yes."
+      }
+    }
+  },
+  "response_json": {
+    "model": "subq-snap-1.2",
+    "answers": {
+      "gate": {
+        "type": "choice",
+        "choice": "ANSWER",
+        "probabilities": {
+          "ANSWER": 0.9942223429679871,
+          "REFUSE": 0.005777665413916111
+        },
+        "confidence": 0.9884446859359741
+      },
+      "probability": {
+        "type": "noul",
+        "noul": 0.12628072500228882
+      }
+    },
+    "usage": {
+      "input_tokens": 354,
+      "output_tokens": 0
+    }
+  }
+}
